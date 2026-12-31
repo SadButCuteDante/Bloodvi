@@ -1,0 +1,11 @@
+Package {
+ name: "bloodvi"
+ version: "0.10.0"
+ entry: "bloodvi.main"
+ toolchain: "0.0.28"
+ ffi: Ffi {
+   symbols: ["bv_*"]
+   windows: Link { libs: ["comdlg32", "advapi32"] }
+   common: Link { c_sources: ["native.c", "ui_primitives.c"], include_dirs: ["vendor/include"], libs: ["mpv", "SDL2", "SDL2_ttf"], lib_dirs: ["vendor/lib"] }
+ }
+}

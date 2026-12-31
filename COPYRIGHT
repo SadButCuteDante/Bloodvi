@@ -1,0 +1,5 @@
+Copyright (C) 2026 Leonid Komarov and Bloodvi contributors.
+
+The original Bloodvi application and original application documentation/build scripts are distributed under GNU GPL version 3 only (SPDX-License-Identifier: GPL-3.0-only). See LICENSE.
+
+Third-party works (including fonts, libraries, compiler/runtime parts and installer components) retain their own terms and notices. See legal/, assets/FONT-LICENSE.txt and THIRD-PARTY-NOTICES.md.

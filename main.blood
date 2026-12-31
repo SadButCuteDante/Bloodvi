@@ -1,0 +1,1437 @@
+namespace bloodvi
+extern service Native {
+ fn init(headless: i32) -> i32 = "bv_init"
+ fn close() = "bv_close"
+ fn size(mut w: i32, mut h: i32) = "bv_size"
+ fn event(mut x: i32, mut y: i32) -> i32 = "bv_event"
+ fn copy(which: i32, mut out: [u8]) -> i32 = "bv_copy"
+ fn open(path: std.ffi.CStr) -> i32 = "bv_open"
+ fn poll() -> i32 = "bv_poll"
+ fn loaded() -> i32 = "bv_loaded"
+ fn get(prop: std.ffi.CStr) -> f64 = "bv_get"
+ fn flag(prop: std.ffi.CStr) -> i32 = "bv_flag"
+ fn set(prop: std.ffi.CStr, v: f64) = "bv_set"
+ fn cycle(prop: std.ffi.CStr) = "bv_cycle"
+ fn filter(value: std.ffi.CStr) -> i32 = "bv_filter"
+ fn set_string(prop: std.ffi.CStr, value: std.ffi.CStr) -> i32 = "bv_set_string"
+ fn step() = "bv_step"
+ fn full() = "bv_full"
+ fn rect(x: i32, y: i32, w: i32, h: i32, c: u32) = "bv_rect"
+ fn text(s: std.ffi.CStr, x: i32, y: i32, font: i32, c: u32) = "bv_text"
+ fn video(x: i32, y: i32, w: i32, h: i32) = "bv_video"
+ fn round(x:i32,y:i32,w:i32,h:i32,r:i32,c:u32) = "bv_round"
+ fn clip() -> i32 = "bv_clip"
+ fn audio_file(path: std.ffi.CStr) -> i32 = "bv_audio_file"
+ fn clip_rect(x:i32,y:i32,w:i32,h:i32) = "bv_clip_rect"
+ fn unclip() = "bv_unclip"
+ fn choose() -> i32 = "bv_choose"
+ fn validate(path:std.ffi.CStr) -> i32 = "bv_validate"
+ fn prop_text(prop:std.ffi.CStr) = "bv_prop_text"
+ fn meta(mut size:u64,mut modified:i64)->i32 = "bv_meta"
+ fn seek(seconds:f64)->i32 = "bv_seek"
+ fn is_full()->i32 = "bv_is_full"
+ fn inject(kind:i32,x:i32,y:i32)->i32 = "bv_inject"
+ fn line(x1:i32,y1:i32,x2:i32,y2:i32,c:u32,thick:i32) = "bv_line"
+ fn triangle(x1:i32,y1:i32,x2:i32,y2:i32,x3:i32,y3:i32,c:u32) = "bv_triangle"
+ fn alpha(x:i32,y:i32,w:i32,h:i32,r:i32,c:u32,a:i32) = "bv_round_alpha"
+ fn text_width(text:std.ffi.CStr,font:i32)->i32 = "bv_text_width"
+ fn resize(w:i32,h:i32) = "bv_resize"
+ fn private_dir(path:std.ffi.CStr,enforce:i32)->i32 = "bv_private_dir"
+ fn inject_drop(path:std.ffi.CStr)->i32 = "bv_inject_drop"
+ fn set_int(prop:std.ffi.CStr,v:i64)->i32 = "bv_set_int"
+ fn counter(which:i32)->u64 = "bv_counter"
+ fn stats() = "bv_stats"
+ fn glyph(id:i32,cx:i32,cy:i32,size:i32,c:u32) = "bv_glyph"
+ fn pill(x:i32,y:i32,w:i32,h:i32,c:u32) = "bv_pill"
+ fn test_dpi(scale:i32) = "bv_test_dpi"
+ fn test_dpi_pct(scale:i32) = "bv_test_dpi_pct"
+ fn ab_loop()->i32 = "bv_ab_loop"
+ fn backstep()->i32 = "bv_backstep"
+ fn canvas(x:i32,y:i32,w:i32,h:i32) = "bv_canvas"
+ fn track_refresh()->i32 = "bv_track_refresh"
+ fn track_more()->i32 = "bv_track_more"
+ fn track_kind(i:i32)->i32 = "bv_track_kind"
+ fn track_id(i:i32)->i64 = "bv_track_id"
+ fn track_flags(i:i32)->u32 = "bv_track_flags"
+ fn track_channels(i:i32)->i64 = "bv_track_channels"
+ fn track_text(i:i32,field:i32) = "bv_track_text"
+ fn select_track(kind:i32,id:i64)->i32 = "bv_select_track"
+ fn add_subtitle(path:std.ffi.CStr)->i32 = "bv_add_subtitle"
+ fn choose_sub()->i32 = "bv_choose_sub"
+ fn choose_export()->i32 = "bv_choose_export"
+ fn decode_supported()->i32 = "bv_decode_supported"
+ fn decode_mode()->i32 = "bv_decode_mode"
+ fn decode_set(mode:i32)->i32 = "bv_decode_set"
+ fn language()->i32 = "bv_language"
+ fn language_pref()->i32 = "bv_language_pref"
+ fn language_set(pref:i32)->i32 = "bv_language_set"
+ fn language_test_root(root:std.ffi.CStr)->i32 = "bv_language_test_root"
+ fn present() = "bv_present"
+ fn wait(ms: i32) = "bv_wait"
+ fn delay(ms:i32) = "bv_delay"
+ fn view_get(kind:i32)->i32 = "bv_view_get"
+ fn view_set(kind:i32,val:i32)->i32 = "bv_view_set"
+ fn view_reset()->i32 = "bv_view_reset"
+ fn diag_refresh() = "bv_diag_refresh"
+ fn diag_read(i:i32) = "bv_diag_read"
+ fn sync_ms(kind:i32)->i32 = "bv_sync_ms"
+ fn sync_adjust(kind:i32,delta:i32)->i32 = "bv_sync_adjust"
+ fn export_supported()->i32 = "bv_export_supported"
+ fn history_backend()->i32 = "bv_history_backend"
+ fn history_read(root:std.ffi.CStr,mut out:[u8])->i32 = "bv_history_read"
+ fn history_write(root:std.ffi.CStr,encoded:std.ffi.CStr)->i32 = "bv_history_write"
+ fn history_supported()->i32 = "bv_history_supported"
+ fn export_png(path:std.ffi.CStr)->i32 = "bv_export_png"
+ fn inject_text(value:std.ffi.CStr)->i32 = "bv_inject_text"
+ fn capture(path: std.ffi.CStr) -> i32 = "bv_capture"
+}
+const BG: u32 = 0x0d0e12
+const PANEL: u32 = 0x181a20
+const WHITE: u32 = 0xf3f4f6
+const DIM: u32 = 0xa1a8b4
+const ACCENT: u32 = 0xe75a63
+const EDGE: u32 = 0x363c47
+priv struct TrackRow {kind:i32,id:i64,flags:u32,channels:i64,language:str,title:str,codec:str}
+priv struct State {
+ path: str = ""
+ opening: bool = false
+ panel: bool = false
+ profile: u64 = 0
+ status: str = ""
+ title: str = ""
+ last_second: u64 = 0
+ queue: Vec<str> = []
+ queue_index: u64 = 0
+ queue_page: u64 = 0
+ queue_open: bool = false
+ adding: bool = false
+ pending_restore: bool = false
+ eof_handled: bool = false
+ scrubbing: bool = false
+ scrub_position: f64 = 0.0
+ root: str = ""
+ resume: ResumeData = ResumeData{}
+ saved_second: u64 = 0
+ history_suppressed: bool = false
+ diagnostics: bool = false
+ view_sheet: bool = false
+ detail_sheet: bool = false
+ language_open: bool = false
+ language_cursor: i32 = 0
+ language_error: bool = false
+ controls_visible: bool = true
+ subtitle_target: u64 = 0
+ pointer_x: i32 = -1
+ pointer_y: i32 = -1
+ pointer_down: bool = false
+ focus: u64 = 0
+ precision: bool = false
+ preview_variant: bool = false
+ volume_pop: bool = false
+ tracks: Vec<TrackRow> = []
+ track_menu: i32 = 0
+ track_page: u64 = 0
+ tracks_more: i32 = 0
+ tracks_tab: bool = false
+ sub_open: bool = false
+ export_open: bool = false
+ export_done: bool = false
+ export_resume: bool = false
+ last_activity_ns: u64 = 0
+}
+fn read(which: i32) -> str needs { Native } {
+ let cap:u64=if which==0||which==3{32768}else{1024}
+ let bytes=Vec.filled<u8>(cap,0)
+ let n=Native.copy(which,mut bytes.items.slice_mut(0,cap))
+ if n < 0 { return "" }
+ std.text.from_utf8_slice(bytes.view_of()[0..n.to_u64()]) ?? ""
+}
+fn raw_label(s: str, x: i32, y: i32, font: i32, color: u32) needs { Native, std.mem.Arena } {
+ provide { std.mem.Arena } {
+  let c = std.ffi.CStr.from_str(s) catch { Malformed { .. } => return }
+  Native.text(c, x, y, font, color)
+ }
+}
+fn label(s:str,x:i32,y:i32,font:i32,c:u32) needs {Native,std.mem.Arena} {raw_label(ui_tr(s),x,y,font,c)}
+fn measured(s:str,font:i32)->i32 needs {Native,std.mem.Arena} {provide {std.mem.Arena}{let text=std.ffi.CStr.from_str(s) catch {Malformed{..}=>return 0};Native.text_width(text,font)}}
+fn fit_text(s:str,font:i32,width:i32)->str needs {Native,std.mem.Arena} {
+ if width<=0{return ""};if measured(s,font)<=width{return s.clone()}
+ let lo=0u64;let hi=s.len()
+ for i in 0..16 {if hi<=lo+1{break};let mid=s.floor_char_boundary((lo+hi)/2);if mid<=lo{break};if measured("${s[0..mid]}…",font)<=width{lo=mid}else{hi=mid}}
+ "${s[0..lo]}…"
+}
+fn fit_label(s:str,x:i32,y:i32,font:i32,c:u32,width:i32) needs {Native,std.mem.Arena}{raw_label(fit_text(ui_tr(s),font,width),x,y,font,c)}
+fn file(s: str) -> i32 needs { Native, std.mem.Arena } {
+ let c = std.ffi.CStr.from_str(s) catch { Malformed { .. } => return -1 }
+ Native.open(c)
+}
+fn property(p:std.ffi.CStr)->str needs {Native} {Native.prop_text(p);read(4)}
+fn set_track(p:std.ffi.CStr,v:str) needs {Native,std.mem.Arena} {
+ if !valid_track(v) {return}
+ provide {std.mem.Arena} {let c=std.ffi.CStr.from_str(v) catch {Malformed{..}=>return};let _=Native.set_string(p,c)}
+}
+fn loop_value(p:std.ffi.CStr)->f64 needs {Native} {std.num.parse_f64(property(p)) ?? -1.0}
+fn loop_clear() needs {Native} {Native.set_string(c"ab-loop-a",c"no");let _=Native.set_string(c"ab-loop-b",c"no")}
+fn media_identity()->(u64,i64) needs {Native} {let size:u64=0;let m:i64=0;if Native.meta(mut size,mut m)<0 {return (0,0)};(size,m)}
+fn duration_ms()->u64 needs {Native} {(clamp(Native.get(c"duration"),0.0,3600000.0)*1000.0).to_u64()}
+fn save_current(mut s:State) needs {Native,std.sys.Fs,std.mem.Arena} {
+ if !s.resume.enabled || s.history_suppressed || Native.loaded()==0 || s.pending_restore {return}
+ let dur=duration_ms()
+ if dur==0 {return}
+ let (size,modified)=media_identity()
+ let pos=(clamp(Native.get(c"time-pos"),0.0,Native.get(c"duration"))*1000.0).to_u64()
+ let at=if pos+1000>=dur {0}else{pos}
+ let audio=property(c"aid")
+ let subtitle=property(c"sid")
+ let external=false
+ for t in s.tracks{if t.kind==2 && (t.flags&3)==3{external=true}}
+ let e=ResumeEntry{path:read(3),size,modified,position_ms:at,duration_ms:dur,preset:s.profile,audio:if valid_track(audio){audio}else{"auto"},subtitle:if !external&&valid_track(subtitle){subtitle}else{"no"},speed_quarters:clamp(Native.get(c"speed")*4.0,1.0,16.0).to_u64()}
+ resume_update(mut s.resume,move e)
+ if !save_resume(s.root,s.resume) {s.status="Could not save local resume data"}
+}
+fn restore_current(mut s:State) needs {Native,std.mem.Arena} {
+ if !s.pending_restore || Native.loaded()==0 || duration_ms()==0 {return}
+ s.pending_restore=false
+ loop_clear()
+ let (size,modified)=media_identity()
+ let dur=duration_ms()
+ let .Some(e)=resume_lookup(s.resume,read(3),size,modified,dur) else {return}
+ if profile(e.preset)>=0 {s.profile=e.preset}
+ set_track(c"aid",e.audio)
+ set_track(c"sid",e.subtitle)
+ Native.set(c"speed",e.speed_quarters.to_f64()/4.0)
+ if e.position_ms>0 && e.position_ms+1000<dur {Native.seek(e.position_ms.to_f64()/1000.0)}
+ s.status="Resumed locally saved playback"
+}
+fn validate_path(path:str)->Option<str> needs {Native,std.mem.Arena} {
+ provide {std.mem.Arena} {let c=std.ffi.CStr.from_str(path) catch {Malformed{..}=>return .None};if Native.validate(c)<0 {return .None};.Some(read(0))}
+}
+fn open_index(mut s:State,index:u64)->bool needs {Native,std.mem.Arena,std.sys.Fs} {
+ if index>=s.queue.len() {return false}
+ let path=s.queue[index].clone()
+ save_current(mut s)
+ if file(path)<0 {s.status=read(1);return false}
+ s.queue_index=index
+ s.queue_page=index/5
+ s.pending_restore=true
+ s.eof_handled=false
+ s.last_second=0
+ s.saved_second=0
+ s.history_suppressed=false
+ s.subtitle_target=0
+ s.status="Opening…"
+ true
+}
+fn add_file(mut s:State,path:str,append:bool)->bool needs {Native,std.mem.Arena,std.sys.Fs} {
+ let .Some(clean)=validate_path(path) else {s.status="Choose an existing supported local file";return false}
+ if append && s.queue.len()>0 {
+  if s.queue.len()>=24 {s.status="Queue is full (24 files)";return false}
+  s.queue.push(move clean)
+  s.status="Added to queue"
+  return true
+ }
+ save_current(mut s)
+ if file(clean)<0 {s.status=read(1);return false}
+ s.queue.clear()
+ s.queue.push(move clean)
+ s.queue_index=0
+ s.queue_page=0
+ s.pending_restore=true
+ s.eof_handled=false
+ s.last_second=0
+ s.saved_second=0
+ s.history_suppressed=false
+ s.subtitle_target=0
+ s.status="Opening…"
+ true
+}
+fn open_prompt(mut s:State,append:bool) needs {Native,std.mem.Arena,std.sys.Fs} {
+ s.export_open=false;s.export_done=false;s.export_resume=false
+ let rc=Native.choose()
+ if rc==1 {add_file(mut s,read(0),append);return}
+ if rc==0 {return}
+ s.opening=true;s.adding=append;s.sub_open=false;s.path="";s.status=""
+}
+fn toggle_resume(mut s:State) needs {Native,std.sys.Fs,std.mem.Arena} {
+ if s.root.is_empty() {s.status="No local state directory available";return}
+ if s.resume.enabled {if save_resume(s.root,ResumeData{}) {s.resume=ResumeData{};s.history_suppressed=true;s.status="Resume disabled; saved history cleared"}else{s.status="Could not clear saved history"}}
+ else {s.resume.enabled=true;s.history_suppressed=false;if save_resume(s.root,s.resume){s.status="Local resume enabled";save_current(mut s)}else{s.resume=ResumeData{};s.status="Could not enable resume"}}
+}
+fn clear_resume(mut s:State) needs {Native,std.sys.Fs,std.mem.Arena} {
+ if !s.resume.enabled {return}
+ if save_resume(s.root,ResumeData{enabled:true}) {s.resume.entries.clear();s.history_suppressed=true;s.status="Saved history cleared"}else{s.status="Could not clear saved history"}
+}
+fn track_text(i:i32,field:i32)->str needs {Native} {Native.track_text(i,field);read(4)}
+fn refresh_tracks(mut s:State) needs {Native} {
+ s.tracks.clear();s.tracks_more=0
+ let count=Native.track_refresh()
+ if count<0{return}
+ for i in 0..count.to_u64(){let n=i.to_i32();s.tracks.push(TrackRow{kind:Native.track_kind(n),id:Native.track_id(n),flags:Native.track_flags(n),channels:Native.track_channels(n),language:track_text(n,0),title:track_text(n,1),codec:track_text(n,2)})}
+ s.tracks_more=Native.track_more()
+}
+fn language(code:str)->str needs {Native,std.mem.Arena} {ui_tr(match code {"eng"|"en"=>"English","fra"|"fre"|"fr"=>"French","rus"|"ru"=>"Russian","deu"|"ger"|"de"=>"German","spa"|"es"=>"Spanish","ita"|"it"=>"Italian","jpn"|"ja"=>"Japanese","zho"|"chi"|"zh"=>"Chinese","kor"|"ko"=>"Korean","ukr"|"uk"=>"Ukrainian","por"|"pt"=>"Portuguese",""|"und"=>"Unknown language",_=>code.clone()})}
+fn track_name(t:TrackRow)->str needs {Native,std.mem.Arena} {if !t.title.is_empty(){t.title.clone()}else{language(t.language)}}
+fn track_value(s:State,kind:i32)->str needs {Native,std.mem.Arena} {for t in s.tracks{if t.kind==kind && (t.flags&1)!=0{return track_name(t)}};if Native.loaded()==0 {"—"}else{ui_tr("Off")}}
+fn matching_tracks(s:State,kind:i32)->Vec<TrackRow>{let result=Vec.new<TrackRow>();for t in s.tracks{if t.kind==kind{result.push(t.clone())}};result}
+fn is_sub(path:str)->bool {let p=std.text.ascii_lower_str(path);p.ends_with(".srt")||p.ends_with(".ass")||p.ends_with(".ssa")||p.ends_with(".vtt")}
+fn submit_sub(mut s:State,path:str)->bool needs {Native,std.mem.Arena} {provide {std.mem.Arena} {let c=std.ffi.CStr.from_str(path) catch {Malformed{..}=>return false};let rc=Native.add_subtitle(c);s.status=read(1);rc>=0}}
+fn ask_sub(mut s:State) needs {Native,std.mem.Arena} {s.export_open=false;s.export_done=false;s.export_resume=false;if Native.loaded()==0 {s.status="Open a video first";return};let result=Native.choose_sub();if result==1{submit_sub(mut s,read(0));return};if result==0{return};s.opening=true;s.sub_open=true;s.path="";s.status=""}
+fn ask_export(mut s:State) needs {Native} {
+ if Native.export_supported()==0{s.status="PNG export not available on this platform";return}
+ if Native.loaded()==0||Native.get(c"width")<=0.0||Native.get(c"height")<=0.0{s.status="No video frame to save";return}
+ s.export_resume=Native.flag(c"pause")==0
+ if Native.set_string(c"pause",c"yes")<0{s.status="Could not pause for capture";s.export_resume=false;return}
+ s.export_open=true;s.export_done=false;s.opening=true;s.path="";s.status="Choose a new absolute .png path · no overwrite";s.sub_open=false;s.adding=false
+ let chosen=Native.choose_export();if chosen==1{s.path=read(0)}else if chosen==0{dismiss_prompt(mut s)}
+}
+fn dismiss_prompt(mut s:State) needs {Native} {
+ if s.export_open&&s.export_resume{let _=Native.set_string(c"pause",c"no")}
+ s.export_open=false;s.export_done=false;s.export_resume=false;s.opening=false
+}
+fn submit_export(mut s:State,path:str)->bool needs {Native,std.mem.Arena} {
+ if s.export_done{return true}
+ provide {std.mem.Arena} {let c=std.ffi.CStr.from_str(path) catch {Malformed{..}=>return false};let rc=Native.export_png(c);s.status=read(1);if rc>=0{s.export_done=true};false}
+}
+fn submit_path(mut s:State)->bool needs {Native,std.mem.Arena,std.sys.Fs} {let p=s.path.clone();if s.export_open{return submit_export(mut s,p)};if s.sub_open{return submit_sub(mut s,p)};let append=s.adding;add_file(mut s,p,append)}
+fn hit(x: i32,y: i32,a: i32,b: i32,w: i32,h: i32) -> bool { x>=a && x<a+w && y>=b && y<b+h }
+fn two(n: u64) -> str { if n<10 { "0$n" } else { "$n" } }
+fn clock(s: f64) -> str {
+ let t = if s > 0.0 && s < 3600000.0 { s.to_u64() } else { 0 }
+ let h = t/3600
+ let m = (t/60)%60
+ let sec = t%60
+ if h>0 { "$h:${two(m)}:${two(sec)}" } else { "${two(m)}:${two(sec)}" }
+}
+fn clamp(x: f64,lo: f64,hi: f64)-> f64 { std.num.max(lo,std.num.min(x,hi)) }
+fn profile_label(n: u64) -> str { match n { 1 => "Cinema", 2 => "Games", 3 => "Music", _ => "Standard" } }
+fn profile(n: u64) -> i32 needs { Native } {
+ match n {
+  1 => Native.filter(c"lavfi=[equalizer=f=1800:t=q:w=0.8:g=2.0,acompressor=threshold=0.12:ratio=2.5:attack=15:release=200:makeup=1,alimiter=limit=0.85:level=0]")
+  2 => Native.filter(c"lavfi=[equalizer=f=2500:t=q:w=1:g=2,alimiter=limit=0.85:attack=2:release=30:level=0]")
+  3 => Native.filter(c"lavfi=[equalizer=f=90:t=q:w=0.7:g=1.5,equalizer=f=12000:t=q:w=0.7:g=1,alimiter=limit=0.85:level=0]")
+  _ => Native.filter(c"")
+ }
+}
+fn raw_centered(s:str,cx:i32,y:i32,font:i32,c:u32) needs {Native,std.mem.Arena} {
+ provide {std.mem.Arena} {let text=std.ffi.CStr.from_str(s) catch {Malformed{..}=>return};Native.text(text,cx-Native.text_width(text,font)/2,y,font,c)}
+}
+fn centered(s:str,cx:i32,y:i32,font:i32,c:u32) needs {Native,std.mem.Arena}{raw_centered(ui_tr(s),cx,y,font,c)}
+fn centered_fit(s:str,cx:i32,y:i32,font:i32,c:u32,width:i32) needs {Native,std.mem.Arena}{raw_centered(fit_text(ui_tr(s),font,width),cx,y,font,c)}
+fn button_at(s:State,label_text:str,x:i32,y:i32,w:i32,active:bool) needs {Native,std.mem.Arena} {
+ let hover=hit(s.pointer_x,s.pointer_y,x,y,w,34)
+ let fill=if active{if hover&&s.pointer_down{0x983542}else if hover{0xcd4b59}else{0xb43e4c}}else if hover&&s.pointer_down{0x4b4d55}else if hover{0x3b3e46}else{0x2d3037}
+ Native.round(x,y,w,34,10,fill)
+ Native.clip_rect(x+8,y,w-16,34)
+ centered_fit(label_text,x+w/2,y+7,0,WHITE,w-12)
+ Native.unclip()
+}
+fn icon(n:i32,x:i32,y:i32,c:u32) needs {Native} {Native.glyph(n,x,y,24,c)}
+priv fn target(s:State,n:u64,glyph:i32,cx:i32,cy:i32,active:bool,enabled:bool) needs {Native} {
+ let hover=hit(s.pointer_x,s.pointer_y,cx-20,cy-20,40,40)
+ if s.focus==n {Native.round(cx-22,cy-22,44,44,12,ACCENT);Native.round(cx-20,cy-20,40,40,10,0x29303b)}
+ else if active||hover {Native.round(cx-20,cy-20,40,40,10,if hover&&s.pointer_down{0x554149}else if active{0x49343d}else{0x353d49})}
+ Native.glyph(glyph,cx,cy,if glyph==2||glyph==3{30}else{24},if !enabled{0x666d79}else if active{0xffa69e}else{0xe2e6ef})
+}
+fn tip(s:State,text:str,cx:i32,y:i32) needs {Native,std.mem.Arena} {
+ provide {std.mem.Arena} {let c=std.ffi.CStr.from_str(ui_tr(text)) catch {Malformed{..}=>return};let width=Native.text_width(c,3)+22;Native.round(cx-width/2,y,width,28,8,0x24272f);Native.text(c,cx-width/2+11,y+5,3,WHITE)}
+}
+// One shared grid supplies both drawing and input targets. All toolbar icon
+// centers share the same 4-pixel baseline; 32/40px control spacing.
+@derive(Copy) priv struct TransportGeometry {left:i32,top:i32,width:i32,baseline:i32,back:i32,play:i32,forward:i32,timeline_x:i32,timeline_w:i32,volume_icon:i32,volume_x:i32,volume_w:i32,queue:i32,options:i32,full:i32}
+fn transport_geo(w:i32,h:i32)->TransportGeometry {
+ let bw=std.num.min((w-32)/8*8,768)
+ let b=(w-bw)/2
+ let y=(h-88)/4*4
+ TransportGeometry{left:b,top:y,width:bw,baseline:y+40,back:b+bw/2-40,play:b+bw/2,forward:b+bw/2+40,timeline_x:b+64,timeline_w:bw-128,volume_icon:b+28,volume_x:b+52,volume_w:100,queue:b+bw-84,options:b+bw-52,full:b+bw-20}
+}
+fn bar_width(w:i32)->i32 {transport_geo(w,640).width}
+fn bar_left(w:i32)->i32 {transport_geo(w,640).left}
+fn bar_y(h:i32)->i32 {transport_geo(960,h).top}
+fn view_aspect_label(a:i32)->str {match a {1=>"4:3",2=>"16:9",3=>"1:1",4=>"21:9",_=>"Auto"}}
+fn inspector_x(w:i32)->i32 {(w-328)/4*4}
+fn inspector_y(h:i32)->i32 {(h-76)/4*4-396}
+fn raw_right_label(s:str,right:i32,y:i32,font:i32,c:u32) needs {Native,std.mem.Arena} {provide {std.mem.Arena} {let text=std.ffi.CStr.from_str(s) catch {Malformed{..}=>return};Native.text(text,right-Native.text_width(text,font),y,font,c)}}
+fn right_label(s:str,right:i32,y:i32,font:i32,c:u32) needs {Native,std.mem.Arena}{raw_right_label(ui_tr(s),right,y,font,c)}
+fn divider(x:i32,y:i32,w:i32) needs {Native} {Native.alpha(x,y,w,1,0,0x868993,32)}
+fn row_value(s:State,name:str,value:str,x:i32,y:i32,w:i32,active:bool) needs {Native,std.mem.Arena} {
+ let hover=hit(s.pointer_x,s.pointer_y,x,y,w,38)
+ if hover || active {Native.alpha(x,y,w,38,7,if active{0x41454e}else{0x343941},if hover&&s.pointer_down{210}else{170})}
+ Native.clip_rect(x+8,y,w/2-10,38);fit_label(name,x+8,y+10,0,WHITE,w/2-10);Native.unclip()
+ let value_left=x+w/2;let value_right=x+w-28;let value_width=value_right-value_left
+ Native.clip_rect(value_left,y,value_width,38)
+ raw_right_label(fit_text(value,3,value_width),value_right,y+10,3,DIM)
+ Native.unclip()
+ Native.glyph(11,x+w-14,y+19,16,DIM)
+}
+fn text_action(s:State,t:str,x:i32,y:i32,w:i32,active:bool) needs {Native,std.mem.Arena} {
+ let hover=hit(s.pointer_x,s.pointer_y,x,y,w,30)
+ if active || hover {Native.alpha(x,y,w,30,7,if active{0x4a4e57}else{0x363a43},if hover&&s.pointer_down{235}else{188})}
+ Native.clip_rect(x+3,y,w-6,30)
+ centered_fit(t,x+w/2,y+6,3,if active{WHITE}else{DIM},w-8)
+ Native.unclip()
+}
+fn sync_text(v:f64)->str {let ms=(v*1000.0+if v<0.0{-0.5}else{0.5}).to_i64();"${if ms>0{"+"}else{""}}${ms} ms"}
+fn diag_text(i:i32)->str needs {Native} {Native.diag_read(i);let v=read(4);if v.is_empty(){"—"}else{v}}
+fn diag_line(name:str,value:str,x:i32,y:i32) needs {Native,std.mem.Arena} {
+ fit_label(name,x+20,y+4,3,DIM,102);Native.clip_rect(x+124,y,162,28);raw_right_label(fit_text(value,3,162),x+286,y+3,3,WHITE);Native.unclip();divider(x+20,y+27,266)
+}
+fn sync_row(s:State,name:str,value:str,x:i32,y:i32,enabled:bool) needs {Native,std.mem.Arena} {
+ fit_label(name,x+20,y+8,0,if enabled{WHITE}else{DIM},130)
+ Native.alpha(x+154,y,132,34,8,0x30333b,190)
+ if enabled {text_action(s,"−",x+156,y+2,34,false);centered(value,x+220,y+9,3,WHITE);text_action(s,"+",x+250,y+2,34,false)}else{centered("No audio",x+220,y+9,3,DIM)}
+}
+fn inspector_shell(s:State,w:i32,h:i32,title:str) needs {Native,std.mem.Arena} {
+ let x=inspector_x(w);let y=inspector_y(h)
+ Native.round(x,y,304,372,16,0x1b1e25)
+ label(title,x+16,y+12,1,WHITE)
+ if hit(s.pointer_x,s.pointer_y,x+268,y+6,30,30){Native.alpha(x+268,y+6,30,30,8,0x41454e,145)}
+ Native.glyph(9,x+280,y+22,18,DIM)
+ divider(x+15,y+42,276)
+}
+priv fn compact_transport(s:State,w:i32,h:i32,duration:f64,position:f64,paused:bool,volume:f64,has_audio:bool) needs {Native,std.mem.Arena} {
+ let g=transport_geo(w,h);let bw=g.width;let b=g.left;let y=g.top;let cy=g.baseline
+ Native.round(b,y,bw,72,20,0x1b1e25)
+ let back=g.back;let play=g.play;let forward=g.forward
+ for i in 0..2{let cx=if i==0{back}else{forward};let focused=if i==0{s.focus==3}else{s.focus==5};let hot=hit(s.pointer_x,s.pointer_y,cx-17,cy-17,34,34);if focused{Native.round(cx-18,cy-18,36,36,10,ACCENT);Native.round(cx-16,cy-16,32,32,8,0x2d3138)}else if hot{Native.alpha(cx-16,cy-16,32,32,9,0x444851,if s.pointer_down{210}else{160})};Native.glyph(if i==0{2}else{3},cx,cy,24,0xd1dde9)}
+ let play_hot=hit(s.pointer_x,s.pointer_y,play-18,cy-18,36,36)
+ if s.focus==4{Native.round(play-20,cy-20,40,40,20,ACCENT)}
+ // Blood signature — same fixed hit target and center; only the cached vector surface changes.
+ Native.glyph(if s.preview_variant{19}else{18},play,cy,36,if play_hot&&s.pointer_down{0xb83140}else if play_hot{0xeb5662}else{0xd93e4b})
+ Native.glyph(if paused{0}else{1},play,cy-1,21,0xfff7f6)
+ let tx=g.timeline_x;let tw=g.timeline_w;let filled=if duration>0.0{(clamp(position/duration,0.0,1.0)*tw.to_f64()).to_i32()}else{0}
+ let hover_seek=hit(s.pointer_x,s.pointer_y,tx,y+3,tw,19)||s.scrubbing
+ label(clock(position),b+16,y+4,3,0xd1d4db);right_label(clock(duration),b+bw-16,y+4,3,0xb5bac3)
+ let track_y=if hover_seek{y+10}else{y+11};let track_h=if hover_seek{6}else{4};Native.pill(tx,track_y,tw,track_h,0x626771);Native.pill(tx,track_y,filled,track_h,ACCENT)
+ if duration>0.0{let a=loop_value(c"ab-loop-a");let bb=loop_value(c"ab-loop-b");if a>=0.0{let m=tx+(clamp(a/duration,0.0,1.0)*tw.to_f64()).to_i32();Native.round(m-1,y+7,3,12,1,0xf1c491)};if bb>=0.0{let m=tx+(clamp(bb/duration,0.0,1.0)*tw.to_f64()).to_i32();Native.round(m-1,y+7,3,12,1,0xf1c491)}}
+ // A single inverted drop marks the exact playhead. Same center and size on hover.
+ Native.glyph(17,tx+filled,y+13,14,if hover_seek{0xff8990}else{0xec6771})
+ let sx=g.volume_icon;let vx=g.volume_x;let vw=g.volume_w
+ if s.volume_pop||s.focus==2||hit(s.pointer_x,s.pointer_y,sx-14,cy-15,28,30){Native.alpha(sx-15,cy-15,30,30,8,0x444851,145)}
+ Native.glyph(if Native.flag(c"mute")!=0{13}else{4},sx,cy,21,if has_audio{0xc3cfdd}else{0x617081})
+ Native.pill(vx,cy-2,vw,4,if has_audio{0x566575}else{0x37414e})
+ if has_audio{let vf=(clamp(volume/100.0,0.0,1.0)*vw.to_f64()).to_i32();Native.pill(vx,cy-2,vf,4,0xbecadb);Native.round(vx+vf-4,cy-4,8,8,4,0xe2e4e9)}
+ for i in 0..3{let cx=g.queue+i.to_i32()*32;let active=if i==0{s.queue_open}else if i==1{s.panel}else{false};let hot=hit(s.pointer_x,s.pointer_y,cx-14,cy-15,28,30);if s.focus==6+i{Native.round(cx-16,cy-16,32,32,9,ACCENT);Native.round(cx-14,cy-14,28,28,8,0x383c45)}else if active||hot{Native.alpha(cx-14,cy-14,28,28,8,0x41454e,160)};Native.glyph(5+i.to_i32(),cx,cy,21,if active{ACCENT}else{0xbac8d8})}
+ if hover_seek{let txpos=std.num.max(tx+26,std.num.min(tx+tw-26,s.pointer_x));tip(s,clock(if s.scrubbing{s.scrub_position}else{scrub_at(txpos,w)}),txpos,y-31)}
+ else if !s.panel&&!s.queue_open&&!s.opening&&!s.volume_pop&&!s.language_open&&!s.pointer_down{if play_hot{tip(s,"Play / pause · Space",play,y-31)}else if hit(s.pointer_x,s.pointer_y,sx-14,cy-15,72,30){tip(s,if has_audio{"Volume ${volume.to_u64()}%"}else{"No audio track"},sx+16,y-31)}else if hit(s.pointer_x,s.pointer_y,g.queue-16,cy-16,32,32){tip(s,"Queue",g.queue,y-32)}else if hit(s.pointer_x,s.pointer_y,g.options-16,cy-16,32,32){tip(s,"Settings",g.options,y-32)}else if hit(s.pointer_x,s.pointer_y,g.full-16,cy-16,32,32){tip(s,"Full screen · F",g.full-12,y-32)}}
+ if s.volume_pop {
+  let px=b+8;let py=y-74
+  Native.round(px,py,182,62,12,0x24272f)
+  label("Volume",px+13,py+10,3,DIM);label("${volume.to_u64()}%",px+133,py+10,3,WHITE)
+  Native.pill(px+16,py+40,128,3,0x627181);let vfill=(clamp(volume/100.0,0.0,1.0)*128.0).to_i32();Native.pill(px+16,py+40,vfill,3,0xc5d1df);Native.round(px+vfill+12,py+36,10,10,5,0xe4eaf3);Native.glyph(if Native.flag(c"mute")!=0{13}else{4},px+162,py+41,18,WHITE)
+ }
+}
+fn language_chip()->str needs {Native} {match Native.language(){1=>"RU",2=>"ES",_=>"EN"}}
+fn language_open(mut s:State) needs {Native} {s.language_open=!s.language_open;s.language_cursor=Native.language_pref();s.language_error=false;if s.language_open{s.panel=false;s.queue_open=false;s.volume_pop=false}}
+fn select_language(mut s:State,pref:i32) needs {Native} {if Native.language_set(pref)<0{s.language_error=true;return};s.language_open=false;s.language_error=false}
+fn language_panel(s:State,w:i32) needs {Native,std.mem.Arena} {
+ let x=w-248;let y=52
+ Native.round(x,y,232,188,16,0x1b1e25)
+ label("Language",x+14,y+11,1,WHITE)
+ for i in 0..4{let n=i.to_i32();let ry=y+36+n*34;let hot=hit(s.pointer_x,s.pointer_y,x+9,ry,214,32);let active=Native.language_pref()==n;if hot||active||s.language_cursor==n{Native.alpha(x+9,ry,214,32,8,0x3b3f47,if hot{190}else{145})};let text=match n {0=>ui_tr("System language"),1=>"English",2=>"Русский",_=>"Español"};raw_label(fit_text(text,0,180),x+18,ry+6,0,if active{WHITE}else{DIM});if active{Native.glyph(12,x+208,ry+16,16,ACCENT)}}
+ if s.language_error{fit_label("Could not save language preference",x+14,y+172,3,ACCENT,204)}
+}
+priv fn shown_controls(s:State,loaded:bool,audio_only:bool,paused:bool)->bool {loaded&&(audio_only||s.controls_visible||paused||s.panel||s.queue_open||s.opening||s.scrubbing||s.volume_pop||s.language_open)}
+fn audio_media()->bool needs {Native,std.mem.Arena} {Native.loaded()!=0&&Native.get(c"width")<=0.0&&Native.get(c"height")<=0.0&&property(c"aid")!="no"&&!property(c"aid").is_empty()}
+fn load_issue(status:str)->bool {status.starts_with("Playback error: ")||status=="Choose an existing supported local file"||status=="Cannot resolve local path"||status=="Cannot open: choose an existing local media file."||status=="Playlist/remote-reference formats are not enabled."||status=="Queue is full (24 files)"}
+fn paint(s:State,w:i32,h:i32) needs {Native,std.mem.Arena} {
+ let duration=Native.get(c"duration")
+ let position=if s.scrubbing{s.scrub_position}else{Native.get(c"time-pos")}
+ let volume=Native.get(c"volume")
+ let loaded=Native.loaded()!=0
+ let has_audio=loaded && property(c"aid")!="no" && !property(c"aid").is_empty()
+ let audio_only=has_audio && Native.get(c"width")<=0.0 && Native.get(c"height")<=0.0
+ let paused=Native.flag(c"pause")!=0
+ let controls=shown_controls(s,loaded,audio_only,paused)
+ Native.rect(0,0,w,h,BG)
+ if audio_only {
+  Native.canvas(0,0,w,h)
+  let ay=h/2-36
+  Native.round(w/2-51,ay-103,102,102,26,0x26232a)
+  Native.glyph(20,w/2,ay-52,52,0xd45f6c)
+  centered("AUDIO  /  LOCAL FILE",w/2,ay+18,3,0xb0a1a8)
+  Native.clip_rect(48,ay+42,w-96,42);raw_centered(fit_text(if s.title.is_empty(){ui_tr("Audio file")}else{s.title},4,w-96),w/2,ay+44,4,WHITE);Native.unclip()
+  let raw_codec=property(c"audio-codec-name");let ac=if raw_codec.starts_with("pcm_"){"PCM"}else{match raw_codec {"mp3"=>"MP3","aac"=>"AAC","flac"=>"FLAC","vorbis"=>"Vorbis","opus"=>"Opus",_=>raw_codec.clone()}};let ar=property(c"audio-params/samplerate")
+  raw_centered(fit_text(if ac.is_empty(){ui_tr("Audio")}else if ar.is_empty(){ac}else{"${ac}  /  ${ar} Hz"},0,w-96),w/2,ay+84,0,DIM)
+ }else if loaded {if Native.is_full()!=0 {Native.video(0,0,w,h)}else{Native.rect(8,48,w-16,h-56,0x07090d);Native.video(8,48,w-16,h-56)}}else{
+  Native.canvas(0,0,w,h)
+  let center_y=h/2-56
+  Native.round(w/2-31,center_y-62,62,62,18,0x25272e)
+  Native.glyph(16,w/2,center_y-31,40,0x89919e);Native.glyph(0,w/2,center_y-28,19,0xf6f7f9)
+  centered("Open media",w/2,center_y+25,4,0xe8ecf1)
+  centered("Drop a video or audio file here.",w/2,center_y+60,0,DIM)
+  let hover=hit(s.pointer_x,s.pointer_y,w/2-76,center_y+95,152,36)
+  Native.alpha(w/2-76,center_y+95,152,36,9,if hover{0xc34a58}else{0xa63846},245)
+  Native.glyph(8,w/2-49,center_y+113,18,0xfff3f5)
+  centered_fit("Choose file",w/2+9,center_y+104,0,WHITE,112)
+  centered("Ctrl+O   ·   Local playback",w/2,center_y+151,3,0x718094)
+ }
+ if Native.is_full()==0 || controls {
+  Native.alpha(0,0,w,48,0,0x111217,214)
+  Native.alpha(0,47,w,1,0,0x747780,19)
+  Native.glyph(16,26,24,24,0xe2535e);Native.glyph(0,26,26,12,0xfff7f6)
+  label("bloodvi",44,13,1,0xe9ebf0)
+  Native.clip_rect(136,0,w-374,48);raw_centered(fit_text(if loaded{s.title}else{""},0,w-408),w/2-35,14,0,0xabb3c0);Native.unclip()
+  if s.focus==9{Native.round(w-220,8,48,32,9,ACCENT)}
+  let lang_hot=hit(s.pointer_x,s.pointer_y,w-218,10,44,28)
+  Native.alpha(w-218,10,44,28,8,if lang_hot||s.language_open{0x41454e}else{0x23252b},if lang_hot||s.language_open{230}else{182})
+  raw_centered(language_chip(),w-196,15,3,WHITE)
+  if s.focus==1 {Native.round(w-129,8,116,32,9,ACCENT)}
+  let open_hover=hit(s.pointer_x,s.pointer_y,w-127,10,112,28)
+  Native.round(w-127,10,112,28,8,if open_hover{0x3a3d45}else{0x272a31})
+  Native.glyph(8,w-111,24,18,0xb7c4d2);fit_label("Open",w-97,15,3,0xe3e6ee,78)
+  if s.panel||hit(s.pointer_x,s.pointer_y,w-165,8,32,32) {Native.alpha(w-165,8,32,32,8,0x42464e,180)}
+  Native.glyph(6,w-149,24,20,if s.panel{ACCENT}else{DIM})
+ }
+ if controls {compact_transport(s,w,h,duration,position,paused,volume,has_audio)};if s.language_open{language_panel(s,w)}
+ if loaded&&controls&&!s.opening&&!s.panel&&!s.queue_open&&!s.language_open&&load_issue(s.status){let nw=std.num.min(w-48,640);Native.round((w-nw)/2,56,nw,34,10,0x29232a);centered_fit(s.status,w/2,65,3,0xf2a4a8,nw-24)}
+ if s.panel {
+  let x=inspector_x(w);let y=inspector_y(h)
+  inspector_shell(s,w,h,"Settings")
+  Native.alpha(x+16,y+52,272,28,8,0x2a2d34,204)
+  text_action(s,"Sound",x+16,y+52,68,!s.precision&&!s.diagnostics&&!s.tracks_tab)
+  text_action(s,"Tracks",x+84,y+52,68,s.tracks_tab)
+  text_action(s,"Playback",x+152,y+52,68,s.precision)
+  text_action(s,"Info",x+220,y+52,68,s.diagnostics)
+  if s.track_menu!=0 {
+   let kind=s.track_menu
+   Native.glyph(10,x+26,y+102,18,DIM)
+   label(if kind==1{"Audio tracks"}else{"Subtitle tracks"},x+40,y+95,0,WHITE)
+   let total:u64=0
+   for t in s.tracks{if t.kind==kind{total+=1}}
+   label("$total",x+264,y+97,3,DIM)
+   let off=property(if kind==1{c"aid"}else{c"sid"})=="no"
+   if hit(s.pointer_x,s.pointer_y,x+13,y+120,280,36)||off{Native.alpha(x+13,y+120,280,36,7,0x3b3f47,if off{150}else{112})}
+   label(if kind==1{"No audio"}else{"Subtitles off"},x+22,y+130,0,if off{WHITE}else{DIM})
+   if off{Native.glyph(12,x+278,y+138,17,ACCENT)}
+   divider(x+20,y+158,266)
+   let index:u64=0
+   for t in s.tracks{if t.kind==kind{if index>=s.track_page*4&&index<s.track_page*4+4{let ry=y+163+(index%4).to_i32()*42;let selected=(t.flags&1)!=0;let hot=hit(s.pointer_x,s.pointer_y,x+13,ry,280,40);if hot||selected{Native.alpha(x+13,ry,280,40,7,0x3b3f47,if selected{170}else{112})};Native.clip_rect(x+22,ry,246,40);raw_label(fit_text("${t.id} · ${track_name(t)}",0,242),x+22,ry+5,0,if selected{WHITE}else{0xd6dfe8});let lng=language(t.language);let meta=if track_name(t)==lng{t.codec.clone()}else{"${lng}  ·  ${t.codec}"};raw_label(fit_text("${meta}${if (t.flags&2)!=0 {"  ·  ${ui_tr("Local file")}"}else{""}}",3,242),x+22,ry+23,3,DIM);Native.unclip();if selected{Native.glyph(12,x+278,ry+18,17,ACCENT)};divider(x+20,ry+41,266)};index+=1}}
+   if total==0{label("No matching tracks",x+22,y+180,0,DIM)}
+   if s.track_page>0{text_action(s,"< Previous",x+15,y+338,94,false)}else{centered("< Previous",x+62,y+344,3,0x747984)}
+   centered("${s.track_page+1}",x+153,y+346,3,DIM)
+   if (s.track_page+1)*4<total{text_action(s,"Next >",x+197,y+338,94,false)}else{centered("Next >",x+244,y+344,3,0x747984)}
+  } else if s.tracks_tab {
+   label("SELECT TRACKS",x+20,y+96,3,DIM)
+   row_value(s,"Audio",track_value(s,1),x+12,y+116,282,false);divider(x+20,y+155,266)
+   row_value(s,"Subtitles",track_value(s,2),x+12,y+160,282,false);divider(x+20,y+199,266)
+   row_value(s,"Add subtitle file","SRT / ASS / VTT",x+12,y+205,282,false)
+   divider(x+20,y+246,266)
+   label("TEXT SUBTITLE SIZE",x+20,y+258,3,DIM)
+   Native.alpha(x+20,y+280,266,34,8,0x30333b,190)
+   text_action(s,"−",x+22,y+282,68,false);centered("${Native.get(c"sub-font-size").to_u64()}",x+153,y+289,0,WHITE);text_action(s,"+",x+216,y+282,68,false)
+   fit_label("Click value to reset · authored ASS unchanged",x+20,y+325,3,DIM,266)
+   Native.clip_rect(x+20,y+342,266,22);label(s.status,x+20,y+344,3,DIM);Native.unclip()
+  } else if s.precision {
+   label("REPEAT",x+20,y+96,3,DIM)
+   let a=loop_value(c"ab-loop-a");let bb=loop_value(c"ab-loop-b")
+   row_value(s,"A–B loop",ui_tr(if a<0.0{"Mark A"}else if bb<0.0{"Mark B"}else{"Clear"}),x+12,y+115,282,a>=0.0)
+   label(if a<0.0{"Repeat a moment precisely"}else if bb<0.0{"A  ${clock(a)}  ·  Set B"}else{"A  ${clock(a)}  →  B  ${clock(bb)}"},x+20,y+157,3,DIM)
+   divider(x+20,y+181,266)
+   label("Frame",x+20,y+198,0,WHITE)
+   Native.alpha(x+154,y+190,132,34,8,0x30333b,190)
+   text_action(s,"‹ Prev",x+156,y+192,64,false);text_action(s,"Next ›",x+222,y+192,62,false)
+   divider(x+20,y+227,266)
+   label("Speed",x+20,y+244,0,WHITE)
+   Native.alpha(x+154,y+235,132,34,8,0x30333b,190)
+   text_action(s,"−",x+156,y+237,34,false);centered("${Native.get(c"speed")}x",x+220,y+244,3,WHITE);text_action(s,"+",x+250,y+237,34,false)
+   divider(x+20,y+274,266)
+   sync_row(s,"Audio sync",sync_text(Native.get(c"audio-delay")),x,y+279,has_audio)
+   sync_row(s,"Subtitle sync",sync_text(Native.get(c"sub-delay")),x,y+319,loaded)
+   centered("±100 ms · click value to reset",x+153,y+355,3,DIM)
+  } else if s.diagnostics&&s.detail_sheet {
+   Native.diag_refresh()
+   Native.glyph(10,x+26,y+102,18,DIM);label("Playback details",x+40,y+95,0,WHITE)
+   diag_line("Container",diag_text(0),x,y+120)
+   diag_line("Codec",diag_text(1),x,y+148)
+   diag_line("Audio codec",diag_text(2),x,y+176)
+   diag_line("FPS · header",diag_text(3),x,y+204)
+   diag_line("FPS · estimated",diag_text(4),x,y+232)
+   let hw=diag_text(5)
+   diag_line("HW decoder",if hw=="no"{ui_tr("Software")}else{hw},x,y+260)
+   diag_line("Decoder dropped",diag_text(6),x,y+288)
+   diag_line("VO dropped",diag_text(7),x,y+316)
+   fit_label("— unavailable · counters do not explain cause",x+20,y+351,3,DIM,266)
+  } else if s.diagnostics&&s.view_sheet {
+   Native.glyph(10,x+26,y+102,18,DIM);label("Video appearance",x+40,y+95,0,WHITE)
+   label("DISPLAY MODE",x+20,y+132,3,DIM)
+   Native.alpha(x+16,y+152,272,32,8,0x293543,210)
+   text_action(s,"Fit",x+16,y+154,90,Native.view_get(0)==0);text_action(s,"Fill",x+106,y+154,90,Native.view_get(0)==1);text_action(s,"Actual",x+196,y+154,92,Native.view_get(0)==2)
+   fit_label(if Native.view_get(0)==0{"Show the full image"}else if Native.view_get(0)==1{"Crop to fill the window"}else{"No enlargement · fit large video"},x+20,y+193,3,DIM,266)
+   divider(x+20,y+218,266)
+   label("Aspect ratio",x+20,y+228,0,WHITE)
+   Native.alpha(x+154,y+221,132,34,8,0x30333b,190)
+   text_action(s,"‹",x+156,y+223,34,false);centered(view_aspect_label(Native.view_get(1)),x+220,y+230,3,WHITE);text_action(s,"›",x+250,y+223,34,false)
+   divider(x+20,y+265,266)
+   if Native.decode_supported()!=0 {label("Decode (session)",x+20,y+277,0,WHITE);Native.alpha(x+154,y+269,132,30,8,0x30333b,190);text_action(s,"Auto",x+154,y+269,66,Native.decode_mode()!=0);text_action(s,"Software",x+220,y+269,66,Native.decode_mode()==0)}else{label("Display changes apply to playback only.",x+20,y+278,3,DIM)}
+   fit_label(if Native.decode_supported()!=0{"Auto uses GPU when available; CPU fallback"}else{"Your original file is not modified."},x+20,y+300,3,DIM,266)
+   divider(x+20,y+316,266)
+   row_value(s,"Reset video settings","",x+12,y+322,282,false)
+  } else if !s.diagnostics {
+   label("SOUND PROFILE",x+20,y+96,3,DIM)
+   Native.alpha(x+16,y+116,272,32,9,0x2a3644,220)
+   for i in 0..4 {text_action(s,profile_label(i),x+16+i.to_i32()*68,y+116,68,s.profile==i)}
+   fit_label(if s.profile==0 {"Original mix · no processing"}else if s.profile==1 {"Dialogue & softer dynamics"}else if s.profile==2 {"Presence & controlled peaks"}else{"Gentle bass & air"},x+20,y+160,3,DIM,266)
+   divider(x+20,y+188,266)
+   label("Playback speed",x+20,y+204,0,WHITE)
+   Native.alpha(x+154,y+197,132,34,8,0x30333b,190)
+   text_action(s,"−",x+156,y+199,34,false);centered("${Native.get(c"speed")}x",x+220,y+206,3,WHITE);text_action(s,"+",x+250,y+199,34,false)
+   divider(x+20,y+238,266)
+   label("Remember progress",x+20,y+256,0,if Native.history_supported()!=0{WHITE}else{DIM})
+   label(if Native.history_supported()!=0{"Local on this device"}else{"Unavailable on this platform"},x+20,y+277,3,DIM)
+   Native.round(x+246,y+253,40,22,11,if s.resume.enabled{0x778c9c}else{0x3f4b58})
+   Native.round(x+249+if s.resume.enabled{18}else{0},y+256,16,16,8,0xdbe4ec)
+   divider(x+20,y+301,266)
+   row_value(s,"Clear saved history","",x+12,y+307,282,false)
+   Native.clip_rect(x+20,y+342,266,22);label(s.status,x+20,y+344,3,DIM);Native.unclip()
+  } else {
+   label("MEDIA DETAILS",x+20,y+96,3,DIM)
+   let codec=property(c"video-codec")
+   label("Video",x+20,y+120,3,DIM);Native.clip_rect(x+94,y+113,190,25);raw_label(fit_text(if codec.is_empty(){"—"}else{codec},0,190),x+94,y+118,0,WHITE);Native.unclip();divider(x+20,y+145,266)
+   let vw=Native.get(c"width");let vh=Native.get(c"height")
+   label("Resolution",x+20,y+158,3,DIM);label(if vw>0.0&&vh>0.0{"${vw.to_u64()} × ${vh.to_u64()}"}else{"—"},x+122,y+156,0,WHITE);divider(x+20,y+181,266)
+   label("Audio",x+20,y+194,3,DIM);Native.clip_rect(x+94,y+189,190,22);raw_label(fit_text(if property(c"audio-codec-name").is_empty(){"—"}else{property(c"audio-codec-name")},0,190),x+94,y+191,0,WHITE);Native.unclip();divider(x+20,y+218,266)
+   let dropped=property(c"frame-drop-count")
+   label("Dropped frames",x+20,y+231,3,DIM);label(if dropped.is_empty(){"—"}else{dropped},x+164,y+229,0,WHITE);divider(x+20,y+247,266)
+   row_value(s,"Playback details","",x+12,y+249,282,false)
+   let chapters=Native.get(c"chapters")
+   if chapters>0.0 {label("Chapter ${Native.get(c"chapter").to_u64()+1} / ${chapters.to_u64()}",x+20,y+295,0,WHITE);Native.alpha(x+154,y+287,132,34,8,0x30333b,190);text_action(s,"‹ Prev",x+156,y+289,64,false);text_action(s,"Next ›",x+222,y+289,62,false)}else{label("No chapters in this file",x+20,y+295,3,DIM)}
+   Native.alpha(x+16,y+329,132,32,8,0x30333b,190);Native.alpha(x+156,y+329,132,32,8,0x30333b,190);text_action(s,"Video appearance",x+16,y+330,132,false);text_action(s,if Native.export_supported()==0{"PNG unavailable"}else if !loaded||Native.get(c"width")<=0.0{"No video frame"}else{"Save frame PNG"},x+156,y+330,132,false)
+  }
+ }
+ if s.queue_open {
+  let x=inspector_x(w);let y=inspector_y(h)
+  inspector_shell(s,w,h,"Queue")
+  label("${s.queue.len()} items",x+20,y+60,3,DIM)
+  text_action(s,"+ Add file",x+198,y+49,94,false)
+  let start=s.queue_page*5
+  for i in 0..5 {let at=start+i;if at<s.queue.len(){let name=std.path.file_name_in(std.path.host_flavor(),s.queue[at]) ?? "Video";let ry=y+88+i.to_i32()*44;let selected=at==s.queue_index;let hot=hit(s.pointer_x,s.pointer_y,x+13,ry,280,41);if hot||selected{Native.alpha(x+13,ry,280,41,7,0x3b3f47,if selected{165}else{100})};label("${at+1}",x+22,ry+12,3,if selected{ACCENT}else{DIM});Native.clip_rect(x+45,ry,224,41);raw_label(fit_text(name,0,224),x+45,ry+11,0,if selected{WHITE}else{0xcdd8e3});Native.unclip();if selected{Native.glyph(12,x+278,ry+20,17,ACCENT)};divider(x+20,ry+43,266)}}
+  if s.queue.is_empty(){label("Add local files to build a queue.",x+20,y+110,0,DIM)}
+  text_action(s,"‹ Previous",x+15,y+313,94,false);centered("${s.queue_page+1}",x+153,y+321,3,DIM);text_action(s,"Next ›",x+197,y+313,94,false)
+  text_action(s,"Keep only current file",x+16,y+343,274,false)
+ }
+ if s.opening {
+  let pw=std.num.min(w-48,520)
+  let px=(w-pw)/2
+  let py=h/2-99
+  Native.alpha(0,0,w,h,0,0x000000,115)
+  Native.round(px,py,pw,198,16,0x1e2026)
+  label(if s.export_open{"Save current frame"}else if s.sub_open{"Add local subtitles"}else if s.adding{"Add to queue"}else{"Open local media"},px+20,py+19,1,WHITE)
+  fit_label(if s.export_open {"PNG · original video image, no subtitles or interface"}else if s.sub_open {"Local SRT, ASS, SSA or VTT · up to 4 MiB"}else{"Choose a local file by entering or pasting its path."},px+20,py+44,3,DIM,pw-40)
+  Native.alpha(px+19,py+68,pw-38,45,10,0x8f6570,132)
+  Native.round(px+20,py+69,pw-40,43,9,0x12141a)
+  Native.clip_rect(px+30,py+69,pw-60,43)
+  if s.path.is_empty(){Native.rect(px+28,py+81,1,18,ACCENT);label(if s.export_open{"Full PNG output path"}else if s.sub_open{"Full subtitle path"}else{"Full local media path"},px+34,py+80,0,DIM)}else{
+   provide {std.mem.Arena}{let path_c=std.ffi.CStr.from_str(s.path) catch {Malformed{..}=>return};let tw=Native.text_width(path_c,0);let path_x=px+30-std.num.max(0,tw-(pw-68));Native.text(path_c,path_x,py+80,0,WHITE);Native.rect(path_x+tw+2,py+81,1,18,ACCENT)}
+  }
+  Native.unclip()
+  Native.clip_rect(px+20,py+118,pw-40,24)
+  fit_label(s.status,px+20,py+123,3,if s.export_done{0x9bd5ad}else{ACCENT},pw-40)
+  Native.unclip()
+  button_at(s,if s.export_done{"Close"}else{"Cancel"},px+pw-204,py+152,88,false)
+  button_at(s,if s.export_done{"Done"}else if s.export_open{"Save PNG"}else{"Open"},px+pw-108,py+152,88,true)
+ } else if !loaded {
+  if !s.status.is_empty(){centered_fit(s.status,w/2,h/2+128,3,if load_issue(s.status){0xf2a4a8}else{DIM},w-80)}
+ }
+}
+fn backspace(s: str) -> str {
+ if s.is_empty() {return ""}
+ let end=s.floor_char_boundary(s.len()-1)
+ s[0..end].clone()
+}
+fn scrub_at(x:i32,w:i32)->f64 needs {Native} {let g=transport_geo(w,640);clamp((x-g.timeline_x).to_f64()/g.timeline_w.to_f64(),0.0,1.0)*Native.get(c"duration")}
+fn activate(mut s:State,x:i32,y:i32,w:i32,h:i32) needs {Native,std.mem.Arena,std.sys.Fs} {
+ let g=transport_geo(w,h)
+ let footer=g.top
+ if s.opening {let pw=std.num.min(w-48,520);let px=(w-pw)/2;let py=h/2-99;if hit(x,y,px+pw-204,py+152,88,34){dismiss_prompt(mut s)}else if hit(x,y,px+pw-108,py+152,88,34){if submit_path(mut s){dismiss_prompt(mut s)}};return}
+ if hit(x,y,w-218,8,44,32){language_open(mut s);return}
+ if s.language_open{let lx=w-248;for i in 0..4{let n=i.to_i32();if hit(x,y,lx+9,88+n*34,214,32){select_language(mut s,n);return}};s.language_open=false;return}
+ let l=inspector_x(w)
+ let t=inspector_y(h)
+ if s.queue_open && hit(x,y,l,t,306,376) {
+  if hit(x,y,l+268,t+6,30,30){s.queue_open=false;return}
+  if hit(x,y,l+198,t+49,94,30){open_prompt(mut s,true);return}
+  for i in 0..5{if hit(x,y,l+13,t+88+i.to_i32()*44,280,41){open_index(mut s,s.queue_page*5+i);return}}
+  if hit(x,y,l+15,t+313,94,30)&&s.queue_page>0{s.queue_page-=1;return}
+  if hit(x,y,l+197,t+313,94,30)&&(s.queue_page+1)*5<s.queue.len(){s.queue_page+=1;return}
+  if hit(x,y,l+16,t+343,274,30)&&s.queue.len()>0{let keep=s.queue[s.queue_index].clone();s.queue.clear();s.queue.push(move keep);s.queue_index=0;s.queue_page=0;return}
+  return
+ }
+ if s.panel && hit(x,y,l,t,306,376){
+  if hit(x,y,l+268,t+6,30,30){s.panel=false;s.track_menu=0;return}
+  if hit(x,y,l+16,t+52,68,28){s.diagnostics=false;s.view_sheet=false;s.detail_sheet=false;s.precision=false;s.tracks_tab=false;s.track_menu=0;return}
+  if hit(x,y,l+84,t+52,68,28){s.tracks_tab=true;s.precision=false;s.diagnostics=false;s.view_sheet=false;s.track_menu=0;refresh_tracks(mut s);return}
+  if hit(x,y,l+152,t+52,68,28){s.precision=true;s.diagnostics=false;s.view_sheet=false;s.detail_sheet=false;s.tracks_tab=false;s.track_menu=0;return}
+  if hit(x,y,l+220,t+52,68,28){s.diagnostics=true;s.view_sheet=false;s.detail_sheet=false;s.precision=false;s.tracks_tab=false;s.track_menu=0;return}
+  if s.track_menu!=0{
+   if hit(x,y,l+13,t+87,280,28){s.track_menu=0;return}
+   if hit(x,y,l+13,t+120,280,36){Native.select_track(s.track_menu,0);s.track_menu=0;return}
+   let list=matching_tracks(s,s.track_menu)
+   for i in 0..4{let at=s.track_page*4+i;if at<list.len()&&hit(x,y,l+13,t+163+i.to_i32()*42,280,40){Native.select_track(s.track_menu,list[at].id);s.track_menu=0;return}}
+   if hit(x,y,l+15,t+338,94,30)&&s.track_page>0{s.track_page-=1;return}
+   if hit(x,y,l+197,t+338,94,30)&&(s.track_page+1)*4<list.len(){s.track_page+=1;return}
+   return
+  }
+  if s.tracks_tab{
+   if hit(x,y,l+12,t+116,282,38)&&Native.loaded()!=0{s.track_menu=1;s.track_page=0;refresh_tracks(mut s);return}
+   if hit(x,y,l+12,t+160,282,38)&&Native.loaded()!=0{s.track_menu=2;s.track_page=0;refresh_tracks(mut s);return}
+   if hit(x,y,l+12,t+205,282,38){ask_sub(mut s);return}
+   if hit(x,y,l+22,t+282,68,30){Native.set(c"sub-font-size",clamp(Native.get(c"sub-font-size")-4.0,24.0,80.0));return}
+   if hit(x,y,l+216,t+282,68,30){Native.set(c"sub-font-size",clamp(Native.get(c"sub-font-size")+4.0,24.0,80.0));return}
+   if hit(x,y,l+90,t+282,126,30){Native.set(c"sub-font-size",38.0);return}
+   return
+  }
+  if s.precision {
+   if hit(x,y,l+12,t+115,282,38)&&Native.loaded()!=0{Native.ab_loop();return}
+   if hit(x,y,l+156,t+192,64,30)&&Native.loaded()!=0{Native.backstep();return}
+   if hit(x,y,l+222,t+192,62,30)&&Native.loaded()!=0{Native.step();return}
+   if hit(x,y,l+156,t+237,34,30){Native.set(c"speed",clamp(Native.get(c"speed")-0.25,0.25,4.0));return}
+   if hit(x,y,l+250,t+237,34,30){Native.set(c"speed",clamp(Native.get(c"speed")+0.25,0.25,4.0));return}
+   if hit(x,y,l+190,t+237,60,30){Native.set(c"speed",1.0);return}
+   for kind in 0..2 {
+    let ry=t+281+kind.to_i32()*40
+    if hit(x,y,l+156,ry,34,30){let _=Native.sync_adjust(kind.to_i32(),-100);return}
+    if hit(x,y,l+190,ry,60,30){let _=Native.sync_adjust(kind.to_i32(),0);return}
+    if hit(x,y,l+250,ry,34,30){let _=Native.sync_adjust(kind.to_i32(),100);return}
+   }
+   return
+  }
+  if s.diagnostics {
+   if s.detail_sheet{if hit(x,y,l+13,t+87,280,28){s.detail_sheet=false;return};return}
+   if s.view_sheet{
+     if Native.decode_supported()!=0&&hit(x,y,l+154,t+269,132,30){let _=Native.decode_set(if x<l+220{1}else{0});return}
+    if hit(x,y,l+13,t+87,280,28){s.view_sheet=false;return}
+    if Native.loaded()==0{return}
+    for i in 0..3{if hit(x,y,l+16+i.to_i32()*90,t+152,90,32){let rc=Native.view_set(0,i.to_i32());if rc<0{s.status=read(1)};return}}
+    if hit(x,y,l+156,t+223,34,30){let _=Native.view_set(1,(Native.view_get(1)+4)%5);return}
+    if hit(x,y,l+250,t+223,34,30){let _=Native.view_set(1,(Native.view_get(1)+1)%5);return}
+    if hit(x,y,l+12,t+322,282,38){let _=Native.view_reset();return}
+    return
+   }
+   if hit(x,y,l+16,t+329,132,32){s.view_sheet=true;s.detail_sheet=false;return}
+   if hit(x,y,l+156,t+329,132,32){if Native.export_supported()!=0 && Native.get(c"width")>0.0{ask_export(mut s)};return}
+   if hit(x,y,l+12,t+249,282,38){s.detail_sheet=true;Native.diag_refresh();return}
+   let count=Native.get(c"chapters")
+   if count>0.0&&hit(x,y,l+156,t+289,64,30){Native.set_int(c"chapter",clamp(Native.get(c"chapter")-1.0,0.0,count-1.0).to_i64());return}
+   if count>0.0&&hit(x,y,l+222,t+289,62,30){Native.set_int(c"chapter",clamp(Native.get(c"chapter")+1.0,0.0,count-1.0).to_i64());return}
+   return
+  }
+  for i in 0..4{if hit(x,y,l+16+i.to_i32()*68,t+116,68,32){if profile(i)>=0{s.profile=i};return}}
+  if hit(x,y,l+156,t+199,34,30){Native.set(c"speed",clamp(Native.get(c"speed")-0.25,0.25,4.0));return}
+  if hit(x,y,l+250,t+199,34,30){Native.set(c"speed",clamp(Native.get(c"speed")+0.25,0.25,4.0));return}
+  if hit(x,y,l+190,t+199,60,30){Native.set(c"speed",1.0);return}
+  if hit(x,y,l+12,t+244,282,50){if Native.history_supported()!=0{toggle_resume(mut s)};return}
+  if hit(x,y,l+12,t+307,282,38){clear_resume(mut s);return}
+  return
+ }
+ let b=g.left;let bw=g.width;let cy=g.baseline
+ if hit(x,y,w-127,10,112,28){open_prompt(mut s,false);return}
+ if hit(x,y,w-165,8,32,32){s.panel=!s.panel;s.queue_open=false;s.volume_pop=false;refresh_tracks(mut s);return}
+ if Native.loaded()==0 && hit(x,y,w/2-76,h/2+41,152,36){open_prompt(mut s,false);return}
+ if s.volume_pop{let px=b+8;let py=footer-74;if hit(x,y,px+16,py+26,128,30){Native.set(c"volume",clamp((x-px-16).to_f64()/128.0*100.0,0.0,100.0));return};if hit(x,y,px+149,py+26,27,30){Native.cycle(c"mute");return};s.volume_pop=false;if hit(x,y,g.volume_icon-16,cy-16,32,32){return}}
+ if Native.loaded()==0{return}
+ if hit(x,y,g.timeline_x,footer+3,g.timeline_w,19){s.scrubbing=true;s.scrub_position=scrub_at(x,w);return}
+ if hit(x,y,g.play-18,cy-18,36,36){Native.cycle(c"pause");return}
+ if hit(x,y,g.back-18,cy-18,36,36){Native.seek(clamp(Native.get(c"time-pos")-10.0,0.0,Native.get(c"duration")));return}
+ if hit(x,y,g.forward-18,cy-18,36,36){Native.seek(clamp(Native.get(c"time-pos")+10.0,0.0,Native.get(c"duration")));return}
+ if hit(x,y,g.volume_x,cy-18,g.volume_w,36){if property(c"aid")!="no"{Native.set(c"volume",clamp((x-g.volume_x).to_f64()/g.volume_w.to_f64()*100.0,0.0,100.0))};return}
+ if hit(x,y,g.volume_icon-16,cy-16,32,32){if property(c"aid")!="no"{s.volume_pop=true;s.panel=false;s.queue_open=false};return}
+ if hit(x,y,g.queue-16,cy-16,32,32){s.queue_open=!s.queue_open;s.panel=false;return}
+ if hit(x,y,g.options-16,cy-16,32,32){s.panel=!s.panel;s.queue_open=false;refresh_tracks(mut s);return}
+ if hit(x,y,g.full-16,cy-16,32,32){Native.full();return}
+ if hit(x,y,b,footer,bw,72){return}
+ if hit(x,y,8,48,w-16,h-56){if s.panel||s.queue_open{s.panel=false;s.queue_open=false}else{Native.cycle(c"pause")};return}
+
+}
+fn key(mut s:State,key:i32,mods:i32,w:i32,h:i32) needs {Native,std.mem.Arena,std.sys.Fs} {
+ if s.opening {
+  if key==27{dismiss_prompt(mut s);return}
+  if s.export_done{if key==13{dismiss_prompt(mut s)};return}
+  if key==8{let next=backspace(s.path);s.path=next}
+  if key==118 && (mods & 192)!=0{if Native.clip()>0{s.path.push(read(0))}}
+  if key==13 {if submit_path(mut s){dismiss_prompt(mut s)}}
+  return
+ }
+ if s.language_open{if key==27||key==9{s.language_open=false;return};if key==1073741905{s.language_cursor=(s.language_cursor+1)%4;return};if key==1073741906{s.language_cursor=(s.language_cursor+3)%4;return};if key==13{select_language(mut s,s.language_cursor);return};return}
+ if key==9 {if Native.loaded()==0{if (mods&3)!=0{s.focus=if s.focus==9{7}else if s.focus==7{1}else{9}}else{s.focus=if s.focus==1{7}else if s.focus==7{9}else{1}};return};if (mods&3)!=0{s.focus=if s.focus<=1{9}else{s.focus-1}}else{s.focus=if s.focus>=9{1}else{s.focus+1}};return}
+ if key==13 && s.focus>0 {if s.focus==9{activate(mut s,w-196,24,w,h);return};if Native.loaded()==0&&s.focus==7{activate(mut s,w-149,24,w,h);return};let g=transport_geo(w,h);let x=match s.focus {1=>w-80,2=>g.volume_icon,3=>g.back,4=>g.play,5=>g.forward,6=>g.queue,7=>g.options,_=>g.full};activate(mut s,x,if s.focus==1{24}else{g.baseline},w,h);return}
+ if key==115 && (mods&192)!=0&&(mods&3)!=0{ask_export(mut s);return}
+ if key==111 && (mods & 192)!=0 {open_prompt(mut s,false);return}
+ if key==27 {if s.detail_sheet&&s.panel{s.detail_sheet=false}else if s.view_sheet&&s.panel{s.view_sheet=false}else if s.track_menu!=0{s.track_menu=0}else if s.volume_pop{s.volume_pop=false}else if s.panel||s.queue_open{s.panel=false;s.queue_open=false}else if Native.is_full()!=0{Native.full()};return}
+ if key==32 && Native.loaded()!=0 {Native.cycle(c"pause")}
+ if key==102 {Native.full()}
+ if key==109 {Native.cycle(c"mute")}
+ if key==115 {Native.cycle(c"sid")}
+ if key==97 {Native.cycle(c"aid")}
+ if key==46 {Native.step()}
+ if key==44 {Native.backstep()}
+ if key==108 && Native.loaded()!=0 {Native.ab_loop()}
+ if key==48 {Native.set(c"speed",1.0)}
+ if key==1073741904 {Native.seek(clamp(Native.get(c"time-pos")-5.0,0.0,Native.get(c"duration")))}
+ if key==1073741903 {Native.seek(clamp(Native.get(c"time-pos")+5.0,0.0,Native.get(c"duration")))}
+ if key==1073741906 {Native.set(c"volume",clamp(Native.get(c"volume")+5.0,0.0,100.0))}
+ if key==1073741905 {Native.set(c"volume",clamp(Native.get(c"volume")-5.0,0.0,100.0))}
+ if key==93 {Native.set(c"speed",clamp(Native.get(c"speed")+0.25,0.25,4.0))}
+ if key==91 {Native.set(c"speed",clamp(Native.get(c"speed")-0.25,0.25,4.0))}
+ if key==1073741899 && s.queue_index>0 {let next=s.queue_index-1;let _=open_index(mut s,next)}
+ if key==1073741902 && s.queue_index+1<s.queue.len() {let next=s.queue_index+1;let _=open_index(mut s,next)}
+}
+fn update_subtitles(mut s:State,h:i32) needs {Native} {
+ if Native.loaded()==0 {return}
+ let shown=s.controls_visible||Native.flag(c"pause")!=0||s.panel||s.queue_open||s.opening||s.scrubbing
+ let target=if shown {clamp((bar_y(h)-74).to_f64()/(h-66).to_f64()*100.0,65.0,92.0).to_u64()}else{100}
+ if target!=s.subtitle_target {Native.set(c"sub-pos",target.to_f64());s.subtitle_target=target}
+}
+fn dispatch(mut s:State,ev:i32,x:i32,y:i32,w:i32,h:i32)->bool needs {Native,std.mem.Arena,std.sys.Fs} {
+ if ev==2 {return true}
+ if ev==3 {s.pointer_x=x;s.pointer_y=y;s.pointer_down=true;s.focus=0;activate(mut s,x,y,w,h);return true}
+ if ev==4 {key(mut s,x,y,w,h);return true}
+ if ev==5 && s.opening {if !s.export_done&&s.path.len()<32768{s.path.push(read(0))};return true}
+ if ev==6 {if s.export_open{return true};let p=read(0);if is_sub(p)&&Native.loaded()!=0{submit_sub(mut s,p)}else{let append=s.queue.len()>0;add_file(mut s,p,append)};s.opening=false;return true}
+ if ev==9 {let changed=s.pointer_x!=x||s.pointer_y!=y;s.pointer_x=x;s.pointer_y=y;if s.scrubbing{s.scrub_position=scrub_at(x,w)};return changed}
+ if ev==8 {s.pointer_x=x;s.pointer_y=y;s.pointer_down=false;if s.scrubbing{s.scrubbing=false;Native.seek(scrub_at(x,w))};return true}
+ false
+}
+// A click reveals hidden video controls only when nothing is painted; visible audio or paused controls must respond on the first click.
+fn advance_queue_at_eof(mut s:State)->bool needs {Native,std.mem.Arena,std.sys.Fs} {if Native.loaded()==0||Native.flag(c"eof-reached")==0||s.eof_handled{return false};s.eof_handled=true;if s.queue_index+1<s.queue.len(){let next=s.queue_index+1;open_index(mut s,next);return true};false}
+fn handle_input(mut s:State,ev:i32,x:i32,y:i32,w:i32,h:i32)->bool needs {Native,std.mem.Arena,std.sys.Fs} {
+ let reveal=ev==3&&Native.loaded()!=0&&!shown_controls(s,true,audio_media(),Native.flag(c"pause")!=0)
+ let changed=false
+ if ev==2||ev==3||ev==4||ev==5||ev==6||ev==9 {s.last_activity_ns=std.perf.now_ns();if !s.controls_visible{s.controls_visible=true;changed=true}}
+ if !reveal&&dispatch(mut s,ev,x,y,w,h){changed=true};changed
+}
+priv fn verify(path: str,shot: str,panel:bool,variant:bool) -> u8 needs {Native,std.mem.Arena} {
+ if file(path)<0 {return 4}
+ for i in 0..400 {Native.poll(); if Native.loaded()!=0 {break};Native.delay(10)}
+ if Native.loaded()==0 || Native.get(c"duration")<1.0 {return 5}
+ Native.set_string(c"pause",c"yes")
+ Native.set(c"time-pos",1.0)
+ for i in 0..60 {Native.poll();Native.delay(10)}
+ if Native.get(c"time-pos")<0.7 {return 6}
+ for i in 0..4 {if profile(i)<0 {return 7}}
+ let w=960
+ let h=640
+ Native.size(mut w,mut h)
+ paint(State{title:read(2),status:read(1),panel,preview_variant:variant},w,h)
+ let c=std.ffi.CStr.from_str(shot) catch {Malformed { .. }=>return 8}
+ if Native.capture(c)<0 {return 9}
+ dbg(Native.get(c"time-pos"))
+ dbg(Native.get(c"duration"))
+ 0
+}
+fn verify_audio(path:str,p:u64)->u8 needs {Native,std.mem.Arena} {
+ if p>3 || profile(p)<0 || file(path)<0 {return 13}
+ for i in 0..800 {Native.poll();if Native.loaded()!=0 && Native.get(c"time-pos")>=Native.get(c"duration")-0.1 {return 0};Native.delay(10)}
+ 14
+}
+pub fn main() -> u8 {
+ provide { Native,std.sys.Host,std.mem.Arena } {
+  let args=std.os.args()
+  let bench=args.len()==4 && (args[0]=="--benchmark-auto"||args[0]=="--benchmark-sw")
+  let bench_start=std.perf.now_ns()
+  let first_render:u64=0
+  let bench_seconds:u64=if bench{std.num.parse_u64(args[3]) ?? 20}else{20}
+  let detail_preview=args.len()>=3 && (args[0]=="--preview-hover"||args[0]=="--preview-popup"||args[0]=="--preview-focus")
+  let export_test=args.len()>=4 && (args[0]=="--verify-export"||args[0]=="--verify-export-auto")
+  let audio_ui_test=args.len()==4 && args[0]=="--verify-audio-ui"
+  let history_test=args.len()==3 && args[0]=="--verify-history"
+  let language_test=args.len()==4 && args[0]=="--verify-language"
+  let language_restart=args.len()==4 && args[0]=="--verify-language-restart"
+  let decoder_test=args.len()==3 && args[0]=="--verify-decode"
+  let brand_test=args.len()>=3 && args[0]=="--verify-brand"
+  let extra_test=args.len()==5&&args[0]=="--verify-final-controls"
+  let diag_test=args.len()>=5 && args[0]=="--verify-diagnostics"
+  let view_test=args.len()>=4 && args[0]=="--verify-view"
+  let track_test=args.len()>=6 && args[0]=="--verify-tracks"
+  let precision_test=args.len()>=3 && args[0]=="--verify-precision"
+  let surface_test=args.len()>=5 && args[0]=="--verify-surface"
+  let testing=args.len()>=3 && (args[0]=="--verify" || args[0]=="--preview-panel" || args[0]=="--preview-large" || args[0]=="--preview-hidpi" || args[0]=="--preview-dpi125" || args[0]=="--preview-dpi150" || args[0]=="--preview-style-b" || args[0]=="--preview-drop-b-large" || args[0]=="--preview-drop-b-hidpi")
+  let idle_preview=args.len()>=2 && args[0]=="--preview-idle"
+  let ui_test=args.len()>=5 && args[0]=="--verify-ui"
+  let restart_test=args.len()>=3 && args[0]=="--verify-restart"
+  let audio_test=args.len()>=4 && args[0]=="--verify-audio"
+  if audio_test {let out=std.ffi.CStr.from_str(args[2]) catch {Malformed { .. }=>return 11};if Native.audio_file(out)!=0 {return 12}}
+  let code=Native.init(if audio_test {2}else if testing || idle_preview || ui_test || restart_test || surface_test || precision_test || track_test || view_test || diag_test || brand_test || export_test || detail_preview || history_test || decoder_test || audio_ui_test || language_test || language_restart || extra_test {1}else{0})
+  if code!=0 {dbg(code);Native.close();return 2}
+  defer Native.close()
+  if testing {if args[0]=="--preview-large"||args[0]=="--preview-drop-b-large"{Native.resize(1280,800)};if args[0]=="--preview-hidpi"||args[0]=="--preview-drop-b-hidpi"{Native.test_dpi(2)};if args[0]=="--preview-dpi125"{Native.test_dpi_pct(125)};if args[0]=="--preview-dpi150"{Native.test_dpi_pct(150)};return verify(args[1],args[2],args[0]=="--preview-panel",args[0]=="--preview-style-b"||args[0]=="--preview-drop-b-large"||args[0]=="--preview-drop-b-hidpi")}
+  if idle_preview {paint(State{},960,640);let c=std.ffi.CStr.from_str(args[1]) catch {Malformed { .. }=>return 15};if Native.capture(c)<0 {return 16};return 0}
+  if audio_test {return verify_audio(args[1],std.num.parse_u64(args[3]) ?? 0)}
+  if history_test {
+   let root=std.ffi.CStr.from_str(args[1]) catch {Malformed{..}=>return 201}
+   let v=std.ffi.CStr.from_str(std.json.encode(ResumeData{enabled:true})) catch {Malformed{..}=>return 202}
+   let rc=Native.history_write(root,v)
+   let msg="rc=${rc} native=${read(1)} loaded=${load_resume(args[1]).enabled}"
+   std.sys.Fs.write_atomic(args[2],std.bytes.of_str(msg).view_of()) catch {std.sys.IoError{..}=>return 203}
+   return if rc==0{0}else{204}
+  }
+  if language_test{return verify_language(args[1],args[2],args[3])}
+  if language_restart {
+   let root=std.ffi.CStr.from_str(args[1]) catch {Malformed{..}=>return 241}
+   if Native.language_test_root(root)<0{return 242}
+   let expected=std.num.parse_u64(args[2]) ?? 99
+   let report="pref=${Native.language_pref()} lang=${Native.language()} history=${std.sys.Fs.exists(std.path.join(args[1],"resume.json")) ?? false}"
+   std.sys.Fs.write_atomic(args[3],std.bytes.of_str(report).view_of()) catch {std.sys.IoError{..}=>return 243}
+   if Native.language_pref().to_u64()!=expected|| (std.sys.Fs.exists(std.path.join(args[1],"resume.json")) ?? false){return 244};return 0
+  }
+  if decoder_test{return verify_decoder(args[1],args[2])};if detail_preview{return verify_detail(args[1],args[2],args[0])}
+  if export_test{if args[0]=="--verify-export-auto" && Native.decode_set(1)<0{return 188};return verify_export(ExportTest{source:args[1].clone(),anamorphic:args[2].clone(),out:args[3].clone()})};if audio_ui_test{return verify_audio_ui(args[1],args[2],args[3])}
+  if brand_test{return verify_brand(args[1],args[2])}
+  if extra_test{return verify_final_controls(FinalControlTest{video:args[1].clone(),audio:args[2].clone(),corrupt:args[3].clone(),out:args[4].clone()})}
+  if diag_test{return verify_diagnostics(DiagTest{audio:args[1].clone(),silent:args[2].clone(),detail:args[3].clone(),sync:args[4].clone()})}
+  if view_test{return verify_view(ViewTest{portrait:args[1].clone(),anamorphic:args[2].clone(),out:args[3].clone()})}
+  if track_test{return verify_tracks(TrackTest{path:args[1].clone(),sub:args[2].clone(),shot:args[3].clone(),volume_shot:args[4].clone(),subtitle_shot:args[5].clone()})}
+  if precision_test{return verify_precision(args[1],args[2])}
+  if surface_test{return verify_surface(args[1],args[2],std.num.parse_u64(args[3]) ?? 0,std.num.parse_u64(args[4]) ?? 0)}
+  if ui_test{return verify_ui(UiTest{first:args[1].clone(),second:args[2].clone(),root:args[3].clone(),shot:args[4].clone()})}
+  if restart_test{return verify_restart(args[1],args[2],args.len()>3 && args[3]=="clear")}
+  let root=if bench{""}else{resume_root()}
+  let s=State{root:root.clone(),resume:load_resume(root),last_activity_ns:std.perf.now_ns()}
+  if bench {if bench_seconds<5||bench_seconds>60{return 201};if Native.decode_set(if args[0]=="--benchmark-auto"{1}else{0})<0{return 206};if !add_file(mut s,args[1],false){return 202};if Native.set_string(c"loop-file",c"inf")<0{return 203}}else if args.len()>0 {add_file(mut s,args[0],false)}
+  let w=960
+  let h=640
+  let dirty=true
+  while true {
+   Native.size(mut w,mut h)
+   let x=0
+   let y=0
+   let ev=Native.event(mut x,mut y)
+   if ev==1 {save_current(mut s);break}
+   if handle_input(mut s,ev,x,y,w,h){dirty=true}
+   let changed=Native.poll()
+   if changed!=0{dirty=true}
+   if (changed&2)!=0{s.status=read(1);s.title=read(2)}
+ if (changed&10)!=0&&Native.loaded()!=0{refresh_tracks(mut s)}
+   restore_current(mut s)
+   let sec=clamp(Native.get(c"time-pos"),0.0,3600000.0).to_u64()
+   if sec!=s.last_second {s.last_second=sec;dirty=true}
+   if s.resume.enabled && Native.loaded()!=0 && !s.pending_restore && sec>=s.saved_second+20{s.saved_second=sec;save_current(mut s)}
+   if advance_queue_at_eof(mut s){dirty=true}
+   if s.controls_visible && Native.loaded()!=0 && Native.flag(c"pause")==0 && !audio_media() && !s.panel && !s.queue_open && !s.opening && !s.scrubbing && !s.volume_pop && !s.language_open && std.perf.now_ns()>s.last_activity_ns+3000000000 {s.controls_visible=false;dirty=true}
+   update_subtitles(mut s,h)
+   if dirty {paint(s,w,h);Native.present();dirty=false}
+   if bench {
+    let elapsed=std.perf.now_ns()-bench_start
+    if first_render==0 && Native.counter(0)>0{first_render=elapsed}
+    if elapsed>60000000000 && first_render==0{return 204}
+    if first_render>0 && elapsed-first_render>=bench_seconds*1000000000 {
+     let report="first_render_ns=${first_render}\nelapsed_ns=${elapsed}\nrendered=${Native.counter(0)}\nrender_failures=${Native.counter(1)}\npresented=${Native.counter(2)}\nsurface_width=${Native.counter(4)}\nsurface_height=${Native.counter(5)}\nsource_width=${Native.get(c"width")}\nsource_height=${Native.get(c"height")}\nposition=${Native.get(c"time-pos")}\nduration=${Native.get(c"duration")}\ncodec=${property(c"video-codec")}\nfps=${property(c"container-fps")}\nhwdec=${property(c"hwdec-current")}\nhwdec_interop=${property(c"hwdec-interop")}\nhw_pixelformat=${property(c"video-params/hw-pixelformat")}\ndecoder_drops=${property(c"decoder-frame-drop-count")}\nvo_drops=${property(c"frame-drop-count")}\n"
+     std.sys.Fs.write_atomic(args[2],std.bytes.of_str(report).view_of()) catch {std.sys.IoError {..}=>return 205}
+     break
+    }
+   }
+   Native.wait(250)
+  }
+  0
+ }
+}
+test "clock formatting" {assert clock(0.0)=="00:00";assert clock(65.0)=="01:05";assert clock(3661.0)=="1:01:01"}
+test "unicode backspace" {assert backspace("aé")=="a";assert backspace("")==""}
+test "seek ratio clamped" {assert clamp(1.5,0.0,1.0)==1.0;assert clamp(-0.2,0.0,1.0)==0.0}
+// Integration harness uses SDL's real event queue and the same dispatch() as interactive main.
+fn pump(mut s:State,w:i32,h:i32) needs {Native,std.mem.Arena,std.sys.Fs} {
+ for i in 0..128 {let x=0;let y=0;let ev=Native.event(mut x,mut y);if ev==0{break};handle_input(mut s,ev,x,y,w,h)}
+ let changed=Native.poll()
+ if (changed&2)!=0{s.status=read(1);s.title=read(2)}
+ if (changed&10)!=0&&Native.loaded()!=0{refresh_tracks(mut s)}
+ restore_current(mut s)
+ advance_queue_at_eof(mut s)
+ update_subtitles(mut s,h)
+}
+fn settle(mut s:State,n:u64) needs {Native,std.mem.Arena,std.sys.Fs} {for i in 0..n {pump(mut s,960,640);Native.delay(10)}}
+fn click_event(mut s:State,x:i32,y:i32) needs {Native,std.mem.Arena,std.sys.Fs} {Native.inject(3,x,y);Native.inject(8,x,y);settle(mut s,5)}
+fn save_shot(path:str)->bool needs {Native,std.mem.Arena} {provide {std.mem.Arena} {let c=std.ffi.CStr.from_str(path) catch {Malformed{..}=>return false};Native.capture(c)==0}}
+fn verify_language(path:str,root:str,out:str)->u8 needs {Native,std.mem.Arena,std.sys.Fs} {
+ let c=std.ffi.CStr.from_str(root) catch {Malformed{..}=>return 232}
+ if Native.language_test_root(c)<0||Native.language_set(1)<0||Native.language()!=0{return 233}
+ let s=State{}
+ if !add_file(mut s,path,false){return 234}
+ for i in 0..400 {pump(mut s,960,640);if Native.loaded()!=0&&!s.pending_restore{break};Native.delay(10)}
+ if Native.loaded()==0{return 235}
+ Native.set_string(c"pause",c"yes");Native.seek(2.0);settle(mut s,80)
+ click_event(mut s,764,24);if !s.language_open{return 236}
+ paint(s,960,640);if !save_shot(std.path.join(out,"languages-en.bmp")){return 237}
+ click_event(mut s,790,172);if s.language_open||Native.language()!=1||Native.language_pref()!=2{return 238}
+ if Native.flag(c"pause")==0||Native.get(c"time-pos")<1.6{return 239}
+ click_event(mut s,812,592);paint(s,960,640);if !save_shot(std.path.join(out,"settings-ru.bmp")){return 240}
+ s.focus=0;for i in 0..9{Native.inject(4,9,0)};settle(mut s,8);if s.focus!=9{return 245}
+ Native.inject(4,13,0);settle(mut s,8);if !s.language_open{return 246}
+ Native.inject(4,1073741905,0);Native.inject(4,13,0);settle(mut s,8);if s.language_open||Native.language()!=2||Native.language_pref()!=3{return 247}
+ if Native.flag(c"pause")==0||Native.get(c"time-pos")<1.6{return 248}
+ click_event(mut s,812,592);paint(s,960,640);if !save_shot(std.path.join(out,"settings-es.bmp")){return 249}
+ if std.sys.Fs.exists(std.path.join(root,"resume.json")) ?? false{return 250}
+ 0
+}
+fn verify_audio_ui(audio:str,video:str,shot:str)->u8 needs {Native,std.mem.Arena,std.sys.Fs} {
+ let s=State{}
+ if !add_file(mut s,audio,false){return 220}
+ for i in 0..400 {pump(mut s,960,640);if Native.loaded()!=0&&!s.pending_restore{break};Native.delay(10)}
+ if Native.loaded()==0||Native.get(c"width")>0.0||property(c"aid")=="no"||Native.get(c"duration")<1.0{return 221}
+ Native.set_string(c"pause",c"yes");Native.seek(1.0);settle(mut s,50)
+ let g=transport_geo(960,640)
+ click_event(mut s,g.volume_x+g.volume_w/2,g.baseline)
+ if Native.get(c"volume")<45.0||Native.get(c"volume")>55.0{return 222}
+ click_event(mut s,g.play,g.baseline);settle(mut s,8);if Native.flag(c"pause")!=0{return 223}
+ click_event(mut s,g.play,g.baseline);settle(mut s,8);if Native.flag(c"pause")==0{return 224}
+ Native.inject(4,115,193);settle(mut s,8);if s.export_open||s.opening{return 225}
+ click_event(mut s,g.options,g.baseline);click_event(mut s,750,299);if s.profile!=1{return 226}
+ paint(s,960,640);if !save_shot(shot){return 227}
+ provide {std.mem.Arena}{let c=std.ffi.CStr.from_str(video) catch {Malformed{..}=>return 228};if Native.inject_drop(c)<=0{return 228}}
+ settle(mut s,8);if s.queue.len()!=2||s.queue_index!=0{return 229}
+ click_event(mut s,g.queue,g.baseline);if !s.queue_open{return 230}
+ click_event(mut s,740,320)
+ for i in 0..400 {pump(mut s,960,640);if Native.loaded()!=0&&!s.pending_restore&&s.queue_index==1{break};Native.delay(10)}
+ if Native.loaded()==0||s.queue_index!=1||Native.get(c"width")<=0.0{return 231}
+ 0
+}
+fn verify_decoder(path:str,out:str)->u8 needs {Native,std.mem.Arena,std.sys.Fs} {
+ let s=State{}
+ if !add_file(mut s,path,false){return 210}
+ for i in 0..400 {pump(mut s,960,640);if Native.loaded()!=0&&!s.pending_restore{break};Native.delay(10)}
+ if Native.loaded()==0||Native.decode_mode()!=0{return 211}
+ Native.set_string(c"pause",c"yes");Native.seek(2.0);settle(mut s,80)
+ click_event(mut s,812,592);click_event(mut s,852,238);click_event(mut s,750,516)
+ if !s.view_sheet{return 212}
+ click_event(mut s,819,452);settle(mut s,100);paint(s,960,640)
+ if Native.decode_mode()!=1||Native.loaded()==0||Native.get(c"time-pos")<1.6{return 213}
+ let automatic=property(c"hwdec-current");let auto_pos=Native.get(c"time-pos")
+ if !save_shot(std.path.join(out,"decoder-auto.bmp")){return 214}
+ click_event(mut s,885,452);settle(mut s,100);paint(s,960,640)
+ if Native.decode_mode()!=0||Native.loaded()==0||Native.get(c"time-pos")<1.6{return 215}
+ let software=property(c"hwdec-current");let sw_pos=Native.get(c"time-pos")
+ if !save_shot(std.path.join(out,"decoder-software.bmp")){return 216}
+ let summary="auto=${automatic}\nauto-position=${auto_pos}\nsoftware=${software}\nsoftware-position=${sw_pos}\n"
+ std.sys.Fs.write_atomic(std.path.join(out,"decoder.txt"),std.bytes.of_str(summary).view_of()) catch {std.sys.IoError{..}=>return 217}
+ 0
+}
+priv struct UiTest {first:str,second:str,root:str,shot:str}
+fn verify_ui(spec:UiTest)->u8 needs {Native,std.mem.Arena,std.sys.Fs} {
+ let first=spec.first
+ let second=spec.second
+ let root=spec.root
+ let shot=spec.shot
+ let s=State{root:root.clone(),resume:load_resume(root)}
+ if s.resume.enabled || (std.sys.Fs.exists(std.path.join(root,"resume.json")) ?? false){return 20}
+ // Native chooser is unavailable under headless SDL and cleanly opens path fallback.
+ click_event(mut s,884,27)
+ if !s.opening {return 21}
+ Native.inject(4,27,0);settle(mut s,4)
+ if s.opening{return 22}
+ if !add_file(mut s,first,false){return 23}
+ for i in 0..300 {pump(mut s,960,640);if Native.loaded()!=0 && !s.pending_restore{break};Native.delay(10)}
+ if Native.loaded()==0 || Native.get(c"duration")<10.0{return 24}
+ if (std.sys.Fs.exists(std.path.join(root,"resume.json")) ?? false){return 25}
+ if Native.flag(c"pause")==0 {Native.inject(4,32,0);settle(mut s,40)}
+ if Native.flag(c"pause")==0{return 26}
+ // timeline drag: preview target on down/move; exact seek only on release.
+ let ug=transport_geo(960,640);let mid=ug.timeline_x+ug.timeline_w/2;Native.inject(3,ug.timeline_x+40,ug.top+13);Native.inject(9,mid,ug.top+13);settle(mut s,5)
+ if !s.scrubbing || s.scrub_position<5.5 || s.scrub_position>6.5{return 27}
+ Native.inject(8,mid,ug.top+13);settle(mut s,80)
+ if s.scrubbing || Native.get(c"time-pos")<5.5 || Native.get(c"time-pos")>6.5{return 28}
+ click_event(mut s,ug.volume_x+ug.volume_w/2,ug.baseline)
+ let v=Native.get(c"volume")
+ if v<45.0 || v>60.0{return 29}
+ click_event(mut s,812,592)
+ if !s.panel{return 30}
+ click_event(mut s,750,303) // Cinema profile
+ if s.profile!=1{return 31}
+ click_event(mut s,899,386) // speed +
+ if Native.get(c"speed")<1.24 || Native.get(c"speed")>1.26{return 32}
+ click_event(mut s,716,238) // audio track cycle
+ click_event(mut s,750,308) // audio track dropdown
+ click_event(mut s,750,395) // French audio
+ click_event(mut s,750,351) // subtitle dropdown
+ click_event(mut s,750,355) // embedded subtitle
+ let aid=property(c"aid")
+ let sid=property(c"sid")
+ if !valid_track(aid)||!valid_track(sid)||aid=="no"||sid=="no"{return 33}
+ click_event(mut s,852,238) // Info diagnostics and real chapter controls
+ if !s.diagnostics || Native.get(c"chapters")<2.0{return 49}
+ click_event(mut s,820,477) // Previous chapter
+ settle(mut s,40)
+ if Native.get(c"chapter")!=0.0{return 50}
+ click_event(mut s,884,477) // Next chapter
+ settle(mut s,50)
+ if Native.get(c"chapter")!=1.0{return 51}
+ click_event(mut s,675,238) // return to sound controls
+ click_event(mut s,740,436) // remember local history on
+ if !s.resume.enabled || !(std.sys.Fs.exists(std.path.join(root,"resume.json")) ?? false){return 34}
+ save_current(mut s)
+ if s.resume.entries.len()!=1 || s.resume.entries[0].preset!=1{return 35}
+ // Actual SDL_DROPFILE queues the second clip, does not take over playback.
+ provide {std.mem.Arena} {let c=std.ffi.CStr.from_str(second) catch {Malformed{..}=>return 36};if Native.inject_drop(c)<=0{return 36}}
+ settle(mut s,8)
+ if s.queue.len()!=2 || s.queue_index!=0{return 37}
+ click_event(mut s,780,592)
+ if !s.queue_open{return 38}
+ paint(s,960,640)
+ if !save_shot(shot){return 39}
+ click_event(mut s,740,324) // second queue row
+ for i in 0..300 {pump(mut s,960,640);if Native.loaded()!=0 && !s.pending_restore && s.queue_index==1{break};Native.delay(10)}
+ if Native.loaded()==0 || s.queue_index!=1{return 40}
+ click_event(mut s,740,280) // first queue row
+ for i in 0..300 {pump(mut s,960,640);if Native.loaded()!=0 && !s.pending_restore && s.queue_index==0{break};Native.delay(10)}
+ settle(mut s,60)
+ if Native.loaded()==0 || s.queue_index!=0 || s.profile!=1 || Native.get(c"speed")<1.24 || Native.get(c"time-pos")<5.4{return 41}
+ if property(c"aid")!=aid || property(c"sid")!=sid{return 42}
+ save_current(mut s)
+ 0
+}
+fn verify_restart(first:str,root:str,clear:bool)->u8 needs {Native,std.mem.Arena,std.sys.Fs} {
+ let data=load_resume(root)
+ if !data.enabled || data.entries.len()==0{return 43}
+ let s=State{root:root.clone(),resume:data}
+ if !add_file(mut s,first,false){return 44}
+ for i in 0..300 {pump(mut s,960,640);if Native.loaded()!=0&&!s.pending_restore{break};Native.delay(10)}
+ Native.set_string(c"pause",c"yes")
+ settle(mut s,70)
+ if Native.loaded()==0 || s.profile!=1 || Native.get(c"time-pos")<5.0 || Native.get(c"speed")<1.24 || property(c"aid")!="2" || property(c"sid")!="1"{return 45}
+ if clear {
+  click_event(mut s,812,592)
+  click_event(mut s,740,496)
+  if s.resume.entries.len()!=0 || load_resume(root).entries.len()!=0{return 46}
+  save_current(mut s)
+  if load_resume(root).entries.len()!=0{return 47}
+  click_event(mut s,740,436)
+  if s.resume.enabled || load_resume(root).enabled{return 48}
+ }
+ 0
+}
+
+fn verify_surface(path:str,shot:str,sw:u64,sh:u64)->u8 needs {Native,std.mem.Arena} {
+ if file(path)<0{return 60}
+ for i in 0..400 {Native.poll();if Native.loaded()!=0 && Native.get(c"duration")>0.0{break};Native.delay(10)}
+ if Native.loaded()==0{return 61}
+ Native.set_string(c"pause",c"yes")
+ Native.seek(1.0)
+ for i in 0..80 {Native.poll();Native.delay(10)}
+ Native.resize(1280,800)
+ let w=1280
+ let h=800
+ Native.size(mut w,mut h)
+ let s=State{title:read(2),status:read(1)}
+ paint(s,w,h)
+ if Native.counter(4)!=sw || Native.counter(5)!=sh || Native.counter(0)==0 || Native.counter(1)!=0 {Native.stats();return 62}
+ let renders=Native.counter(0)
+ let allocs=Native.counter(3)
+ for i in 0..30 {paint(s,w,h)}
+ if Native.counter(0)!=renders || Native.counter(3)!=allocs {Native.stats();return 63}
+ if !save_shot(shot){return 64}
+ Native.stats()
+ 0
+}
+
+fn verify_precision(path:str,shot:str)->u8 needs {Native,std.mem.Arena,std.sys.Fs} {
+ let s=State{}
+ if !add_file(mut s,path,false){return 70}
+ for i in 0..400 {pump(mut s,960,640);if Native.loaded()!=0&&!s.pending_restore{break};Native.delay(10)}
+ if Native.loaded()==0{return 71}
+ Native.set_string(c"pause",c"yes");Native.seek(2.0);settle(mut s,80)
+ click_event(mut s,812,592);click_event(mut s,785,238)
+ if !s.panel||!s.precision{return 72}
+ click_event(mut s,760,306);settle(mut s,25)
+ let a=loop_value(c"ab-loop-a")
+ if a<1.8||a>2.2{return 73}
+ Native.seek(4.0);settle(mut s,60);click_event(mut s,760,306);settle(mut s,25)
+ let b=loop_value(c"ab-loop-b")
+ if b<3.8||b>4.2{return 74}
+ paint(s,960,640);if !save_shot(shot){return 75}
+ Native.seek(3.7);settle(mut s,25);Native.set_string(c"pause",c"no");settle(mut s,95)
+ let p=Native.get(c"time-pos")
+ if p<1.8||p>4.2{return 76}
+ Native.set_string(c"pause",c"yes");settle(mut s,30);click_event(mut s,760,306);settle(mut s,30)
+ if loop_value(c"ab-loop-a")>=0.0||loop_value(c"ab-loop-b")>=0.0{return 77}
+ let before=Native.get(c"time-pos")
+ click_event(mut s,886,379);settle(mut s,35)
+ if Native.get(c"time-pos")<=before{return 78}
+ Native.set(c"speed",1.5);settle(mut s,20);click_event(mut s,852,420);settle(mut s,20)
+ if Native.get(c"speed")<0.99||Native.get(c"speed")>1.01{return 79}
+ click_event(mut s,899,509);settle(mut s,20)
+ if Native.get(c"sub-delay")<0.09||Native.get(c"sub-delay")>0.11{return 80}
+ click_event(mut s,852,509);settle(mut s,20)
+ if Native.get(c"sub-delay")!=0.0{return 81}
+ Native.inject(4,27,0);settle(mut s,5);Native.inject(4,9,0);settle(mut s,5);if s.focus!=1{return 82};Native.inject(4,13,0);settle(mut s,5);if !s.opening{return 83}
+ click_event(mut s,580,390);if s.opening{return 84}
+ 0
+}
+
+priv struct TrackTest {path:str,sub:str,shot:str,volume_shot:str,subtitle_shot:str}
+fn verify_tracks(spec:TrackTest)->u8 needs {Native,std.mem.Arena,std.sys.Fs} {
+ let path=spec.path;let sub=spec.sub;let shot=spec.shot;let volume_shot=spec.volume_shot;let subtitle_shot=spec.subtitle_shot
+ let s=State{}
+ if !add_file(mut s,path,false){return 91}
+ for i in 0..400 {pump(mut s,960,640);if Native.loaded()!=0&&!s.pending_restore{break};Native.delay(10)}
+ if Native.loaded()==0{return 92}
+ Native.set_string(c"pause",c"yes");Native.seek(2.0);settle(mut s,80)
+ click_event(mut s,transport_geo(960,640).volume_icon,transport_geo(960,640).baseline);if !s.volume_pop{return 93}
+ click_event(mut s,transport_geo(960,640).left+8+16+64,transport_geo(960,640).top-74+40);if Native.get(c"volume")<48.0||Native.get(c"volume")>52.0{return 94}
+ paint(s,960,640);if !save_shot(volume_shot){return 95}
+ click_event(mut s,transport_geo(960,640).volume_icon,transport_geo(960,640).baseline);if s.volume_pop{return 96}
+ click_event(mut s,812,592);click_event(mut s,716,238)
+ if !s.tracks_tab{return 97}
+ click_event(mut s,750,308);if s.track_menu!=1{return 98}
+ paint(s,960,640);if !save_shot(shot){return 99}
+ click_event(mut s,750,395);settle(mut s,40);if property(c"aid")!="2"{return 100}
+ click_event(mut s,750,351);click_event(mut s,750,310);settle(mut s,30);if property(c"sid")!="no"{return 101}
+ click_event(mut s,750,395);if !s.opening||!s.sub_open{return 102}
+ Native.inject(4,27,0);settle(mut s,10)
+ provide {std.mem.Arena} {let c=std.ffi.CStr.from_str(sub) catch {Malformed{..}=>return 103};if Native.inject_drop(c)<=0{return 103}}
+ settle(mut s,100);refresh_tracks(mut s)
+ let selected=false;let count=0u64;for t in s.tracks{if t.kind==2&&(t.flags&2)!=0{count+=1;if (t.flags&1)!=0{selected=true}}}
+ if !selected||count!=1{return 104}
+ if submit_sub(mut s,path){return 105}
+ click_event(mut s,880,467);settle(mut s,20);if Native.get(c"sub-font-size")<41.0{return 106}
+ click_event(mut s,785,467);settle(mut s,20);if Native.get(c"sub-font-size")!=38.0{return 107}
+ Native.inject(4,27,0);settle(mut s,20);Native.seek(3.0);settle(mut s,60)
+ paint(s,960,640);if !save_shot(subtitle_shot){return 108}
+ 0
+}
+priv struct ViewTest {portrait:str,anamorphic:str,out:str}
+fn verify_view(spec:ViewTest)->u8 needs {Native,std.mem.Arena,std.sys.Fs} {
+ let s=State{}
+ if !add_file(mut s,spec.portrait,false){return 109}
+ for i in 0..400 {pump(mut s,960,640);if Native.loaded()!=0&&!s.pending_restore{break};Native.delay(10)}
+ if Native.loaded()==0{return 110}
+ Native.set_string(c"pause",c"yes");Native.select_track(2,1);Native.seek(2.0);settle(mut s,80);if property(c"sid")!="1"{return 118}
+ paint(s,960,640)
+ if Native.counter(6)>400||Native.counter(7)!=584{return 111}
+ if !save_shot(std.path.join(spec.out,"portrait-fit.bmp")){return 112}
+ click_event(mut s,812,592);click_event(mut s,852,238);click_event(mut s,750,516)
+ if !s.view_sheet{return 113}
+ click_event(mut s,780,340);settle(mut s,80)
+ paint(s,960,640);if Native.view_get(0)!=1||Native.counter(6)!=944||Native.counter(7)!=584{return 114}
+ if !save_shot(std.path.join(spec.out,"portrait-fill.bmp")){return 115}
+ click_event(mut s,912,194);paint(s,960,640)
+ if !save_shot(std.path.join(spec.out,"portrait-fill-caption.bmp")){return 119}
+ click_event(mut s,812,592);if !s.view_sheet{return 127}
+ click_event(mut s,880,340);settle(mut s,60);paint(s,960,640)
+ if Native.view_get(0)!=2||Native.counter(6)!=270||Native.counter(7)!=480{return 116}
+ if !save_shot(std.path.join(spec.out,"portrait-actual.bmp")){return 117}
+ click_event(mut s,900,410);settle(mut s,80);paint(s,960,640)
+ if Native.view_get(1)!=1{return 120}
+ click_event(mut s,750,510);settle(mut s,80);paint(s,960,640)
+ if Native.view_get(0)!=0||Native.view_get(1)!=0||Native.counter(6)>400{return 121}
+ click_event(mut s,780,340);click_event(mut s,900,410);settle(mut s,30)
+ if !add_file(mut s,spec.anamorphic,false){return 122}
+ for i in 0..400 {pump(mut s,960,640);if Native.loaded()!=0&&!s.pending_restore{break};Native.delay(10)}
+ Native.set_string(c"pause",c"yes");Native.seek(2.0);settle(mut s,80);paint(s,960,640)
+ if Native.view_get(0)!=0||Native.view_get(1)!=0||Native.counter(6)!=944||Native.counter(7)<340||Native.counter(7)>365{return 123}
+ if !save_shot(std.path.join(spec.out,"anamorphic-auto.bmp")){return 124}
+ click_event(mut s,900,410);settle(mut s,80);paint(s,960,640)
+ if Native.view_get(1)!=1||Native.counter(6)<770||Native.counter(6)>790||Native.counter(7)!=584{return 125}
+ if !save_shot(std.path.join(spec.out,"anamorphic-4x3.bmp")){return 126}
+ 0
+}
+priv struct DiagTest {audio:str,silent:str,detail:str,sync:str}
+fn verify_diagnostics(spec:DiagTest)->u8 needs {Native,std.mem.Arena,std.sys.Fs} {
+ let s=State{}
+ if !add_file(mut s,spec.audio,false){return 130}
+ for i in 0..400 {pump(mut s,960,640);if Native.loaded()!=0&&!s.pending_restore{break};Native.delay(10)}
+ if Native.loaded()==0{return 131}
+ Native.set_string(c"pause",c"yes");Native.seek(2.0);settle(mut s,80)
+ click_event(mut s,812,592);click_event(mut s,852,238);click_event(mut s,750,438)
+ if !s.detail_sheet{return 132}
+ Native.diag_refresh()
+ if diag_text(0)=="—"||diag_text(1)=="—"||diag_text(2)=="—"||diag_text(3)=="—"||diag_text(5)!="no"{return 133}
+ let d=diag_text(6);let v=diag_text(7)
+ if d!="—"&&(std.num.parse_u64(d) ?? 18446744073709551615)==18446744073709551615{return 134}
+ if v!="—"&&(std.num.parse_u64(v) ?? 18446744073709551615)==18446744073709551615{return 135}
+ paint(s,960,640);if !save_shot(spec.detail){return 136}
+ click_event(mut s,785,238)
+ if !s.precision{return 137}
+ click_event(mut s,899,469);click_event(mut s,899,469);settle(mut s,10)
+ if Native.sync_ms(0)!=200{return 138}
+ click_event(mut s,805,469);settle(mut s,5)
+ if Native.sync_ms(0)!=100{return 139}
+ click_event(mut s,899,509);settle(mut s,5)
+ if Native.sync_ms(1)!=100{return 140}
+ paint(s,960,640);if !save_shot(spec.sync){return 141}
+ click_event(mut s,852,469);click_event(mut s,852,509);settle(mut s,10)
+ if Native.sync_ms(0)!=0||Native.sync_ms(1)!=0{return 142}
+ click_event(mut s,805,469);click_event(mut s,805,509);settle(mut s,10)
+ if Native.sync_ms(0)!=-100||Native.sync_ms(1)!=-100{return 143}
+ if !add_file(mut s,spec.silent,false){return 144}
+ for i in 0..400 {pump(mut s,960,640);if Native.loaded()!=0&&!s.pending_restore{break};Native.delay(10)}
+ Native.set_string(c"pause",c"yes");settle(mut s,80)
+ if Native.sync_ms(0)!=0||Native.sync_ms(1)!=0||Native.sync_adjust(0,100)>=0{return 145}
+ click_event(mut s,852,238);click_event(mut s,750,438);Native.diag_refresh()
+ if diag_text(2)!="—"{return 146}
+ 0
+}
+fn verify_brand(path:str,shot:str)->u8 needs {Native,std.mem.Arena,std.sys.Fs} {
+ let s=State{}
+ if !add_file(mut s,path,false){return 150}
+ for i in 0..400 {pump(mut s,960,640);if Native.loaded()!=0&&!s.pending_restore{break};Native.delay(10)}
+ if Native.loaded()==0{return 151}
+ Native.set_string(c"pause",c"yes");Native.seek(2.0);settle(mut s,60)
+ let g=transport_geo(960,640)
+ click_event(mut s,g.play,g.baseline);settle(mut s,15);if Native.flag(c"pause")!=0{return 152}
+ click_event(mut s,g.play,g.baseline);settle(mut s,15);if Native.flag(c"pause")==0{return 153}
+ let middle=g.timeline_x+g.timeline_w/2
+ Native.inject(3,g.timeline_x+40,g.top+13);Native.inject(9,middle,g.top+13);settle(mut s,5)
+ if !s.scrubbing{return 154}
+ Native.inject(8,middle,g.top+13);settle(mut s,60)
+ if s.scrubbing||Native.get(c"time-pos")<5.5||Native.get(c"time-pos")>6.5{return 155}
+ for i in 0..4{Native.inject(4,9,0)};settle(mut s,8)
+ if s.focus!=4{return 156}
+ Native.inject(4,13,0);settle(mut s,20);if Native.flag(c"pause")!=0{return 157}
+ Native.inject(4,32,0);settle(mut s,20);if Native.flag(c"pause")==0{return 158}
+ Native.inject(9,middle,g.top+13);settle(mut s,5)
+ paint(s,960,640);if !save_shot(shot){return 159}
+ 0
+}
+priv struct ExportTest {source:str,anamorphic:str,out:str}
+fn enter_export_path(mut s:State,path:str)->bool needs {Native,std.mem.Arena,std.sys.Fs} {
+ provide {std.mem.Arena}{let c=std.ffi.CStr.from_str(path) catch {Malformed{..}=>return false};if Native.inject_text(c)<0{return false}}
+ settle(mut s,8);s.path==path
+}
+fn verify_export(spec:ExportTest)->u8 needs {Native,std.mem.Arena,std.sys.Fs} {
+ let s=State{}
+ if !add_file(mut s,spec.source,false){return 160}
+ for i in 0..400 {pump(mut s,960,640);if Native.loaded()!=0&&!s.pending_restore{break};Native.delay(10)}
+ if Native.loaded()==0{return 161}
+ Native.set_string(c"pause",c"yes");Native.select_track(2,1);Native.seek(2.0);settle(mut s,80)
+ if property(c"sid")!="1"{return 162}
+ paint(s,960,640)
+ click_event(mut s,812,592);click_event(mut s,852,238);click_event(mut s,852,516)
+ if !s.export_open||!s.opening||Native.flag(c"pause")==0{return 163}
+ if !enter_export_path(mut s,std.path.join(spec.out,"frame.png")){return 164}
+ paint(s,960,640);if !save_shot(std.path.join(spec.out,"export-dialog.bmp")){return 165}
+ click_event(mut s,675,390);settle(mut s,10)
+ if !s.export_done||!s.opening{return 166}
+ paint(s,960,640);if !save_shot(std.path.join(spec.out,"export-done.bmp")){return 167}
+ click_event(mut s,675,390);if s.export_open||s.opening{return 168}
+ let saved_path=std.path.join(spec.out,"frame.png")
+ std.sys.Fs.write_atomic(std.path.join(spec.out,"export-decoder.txt"),std.bytes.of_str(property(c"hwdec-current")).view_of()) catch {std.sys.IoError{..}=>return 189}
+ let before=std.sys.Fs.read_regular_bounded_nofollow(saved_path,16777216) catch {std.sys.IoError{..}=>return 180}
+ // Collision refuses existing regular file, symlink, hardlink and symlinked parent.
+ let names:Vec<str>=["frame.png","symlink.png","source-link.png","linkdir/escape.png","missing/none.png"]
+ for name in names {
+  Native.inject(4,115,193);settle(mut s,8)
+  if !s.export_open||!enter_export_path(mut s,std.path.join(spec.out,name)){return 169}
+  click_event(mut s,675,390);settle(mut s,8)
+  if s.export_done||!s.opening{return 170}
+  if name=="frame.png" {paint(s,960,640);if !save_shot(std.path.join(spec.out,"export-collision.bmp")){return 172};if !s.status.starts_with("That name already exists"){std.sys.Fs.write_atomic(std.path.join(spec.out,"collision-debug.txt"),std.bytes.of_str("state=${s.status} native=${read(1)} path=${s.path}").view_of()) catch {std.sys.IoError{..}=>return 171};return 171}}
+  Native.inject(4,27,0);settle(mut s,8);if s.opening{return 173}
+ }
+ let after=std.sys.Fs.read_regular_bounded_nofollow(saved_path,16777216) catch {std.sys.IoError{..}=>return 181}
+ if before.len()!=after.len(){return 182}
+ for i in 0..before.len(){if before.byte(i)!=after.byte(i){return 183}}
+ // Explicit path traversal rejected; no relative path interpretation.
+ Native.inject(4,115,193);settle(mut s,8)
+ if !enter_export_path(mut s,"${spec.out}/other/../escape.png"){return 184}
+ click_event(mut s,675,390);settle(mut s,8);if s.export_done{return 185}
+ Native.inject(4,27,0);settle(mut s,5)
+ Native.inject(4,115,193);settle(mut s,8)
+ if !enter_export_path(mut s,"relative.png"){return 186}
+ click_event(mut s,675,390);settle(mut s,8);if s.export_done{return 187}
+ Native.inject(4,27,0);settle(mut s,5)
+ // Cancellation while playing must not write or leave paused.
+ Native.set_string(c"pause",c"no");settle(mut s,20)
+ Native.inject(4,115,193);settle(mut s,8);if !s.export_open||Native.flag(c"pause")==0{return 174}
+ if !enter_export_path(mut s,std.path.join(spec.out,"cancel.png")){return 175}
+ Native.inject(4,27,0);settle(mut s,20);if s.opening||Native.flag(c"pause")!=0{return 176}
+ // Anamorphic native capture independently of the visible window.
+ if !add_file(mut s,spec.anamorphic,false){return 177}
+ for i in 0..400 {pump(mut s,960,640);if Native.loaded()!=0&&!s.pending_restore{break};Native.delay(10)}
+ Native.set_string(c"pause",c"yes");Native.seek(2.0);settle(mut s,80);paint(s,960,640)
+ Native.inject(4,115,193);settle(mut s,8);if !s.export_open||!enter_export_path(mut s,std.path.join(spec.out,"anamorphic.png")){return 178}
+ click_event(mut s,675,390);settle(mut s,10);if !s.export_done{return 179}
+ click_event(mut s,675,390)
+ 0
+}
+fn verify_detail(path:str,shot:str,mode:str)->u8 needs {Native,std.mem.Arena,std.sys.Fs} {
+ let s=State{}
+ if !add_file(mut s,path,false){return 85}
+ for i in 0..400 {pump(mut s,960,640);if Native.loaded()!=0&&!s.pending_restore{break};Native.delay(10)}
+ if Native.loaded()==0{return 86}
+ Native.set_string(c"pause",c"yes");Native.seek(2.0);settle(mut s,80)
+ if mode=="--preview-hover" {Native.inject(9,540,transport_geo(960,640).top+13);settle(mut s,8);if s.pointer_x!=540{return 87}}
+ else if mode=="--preview-popup"{click_event(mut s,884,27);if !s.opening{return 88}}
+ else {for i in 0..4 {Native.inject(4,9,0)};settle(mut s,8);if s.focus!=4{return 89}}
+ paint(s,960,640);if !save_shot(shot){return 90}
+ 0
+}
+
+test "transport shared grid and optical targets" {let widths:Vec<i32>=[760,960,1280,1920];for w in widths{let g=transport_geo(w,640);assert g.width%8==0 && g.top%4==0 && g.baseline==g.top+40;assert g.play-g.back==40&&g.forward-g.play==40;assert g.options-g.queue==32&&g.full-g.options==32;assert g.timeline_x==g.left+64&&g.timeline_w>500;assert g.volume_x+g.volume_w<g.back-18 && g.volume_icon+16<=g.volume_x;assert g.full+16<=g.left+g.width;assert g.timeline_x+g.timeline_w==g.left+g.width-64 && g.play==g.left+g.width/2}}
+
+fn settle_at(mut s:State,n:u64,w:i32,h:i32) needs {Native,std.mem.Arena,std.sys.Fs} {for i in 0..n{pump(mut s,w,h);Native.delay(10)}}
+fn click_at(mut s:State,x:i32,y:i32,w:i32,h:i32) needs {Native,std.mem.Arena,std.sys.Fs} {Native.inject(3,x,y);Native.inject(8,x,y);settle_at(mut s,5,w,h)}
+fn wait_media(mut s:State,w:i32,h:i32)->bool needs {Native,std.mem.Arena,std.sys.Fs} {for i in 0..400{pump(mut s,w,h);if Native.loaded()!=0&&!s.pending_restore{return true};Native.delay(10)};false}
+fn input_path(mut s:State,path:str,w:i32,h:i32)->bool needs {Native,std.mem.Arena,std.sys.Fs} {provide {std.mem.Arena}{let c=std.ffi.CStr.from_str(path) catch {Malformed{..}=>return false};if Native.inject_text(c)<0{return false}};settle_at(mut s,5,w,h);s.path==path}
+priv struct FinalControlTest {video:str,audio:str,corrupt:str,out:str}
+priv fn verify_final_controls(spec:FinalControlTest)->u8 needs {Native,std.mem.Arena,std.sys.Fs} {
+ let video=spec.video;let audio=spec.audio;let corrupt=spec.corrupt;let out=spec.out
+ let s=State{}
+ Native.resize(760,560);let w=760;let h=560;Native.size(mut w,mut h)
+ if w!=760||h!=560{return 1}
+ paint(s,w,h);if !save_shot(std.path.join(out,"min-idle.bmp")){return 2}
+ click_at(mut s,w/2,h/2+57,w,h);if !s.opening{return 3}
+ if !input_path(mut s,std.path.join(out,"missing-media.mp4"),w,h){return 4}
+ Native.inject(4,13,0);settle_at(mut s,8,w,h);if !s.opening||!load_issue(s.status){return 5}
+ paint(s,w,h);if !save_shot(std.path.join(out,"min-invalid-path.bmp")){return 6}
+ Native.inject(4,27,0);settle_at(mut s,5,w,h);if s.opening{return 7}
+ click_at(mut s,w-80,24,w,h);if !s.opening||!input_path(mut s,corrupt,w,h){return 8}
+ Native.inject(4,13,0);settle_at(mut s,5,w,h);if s.opening{return 9}
+ for i in 0..300{pump(mut s,w,h);if load_issue(s.status){break};Native.delay(10)}
+ if Native.loaded()!=0||!s.status.starts_with("Playback error: "){return 10}
+ paint(s,w,h);if !save_shot(std.path.join(out,"min-corrupt-error.bmp")){return 11}
+ click_at(mut s,w-80,24,w,h);if !s.opening||!input_path(mut s,video,w,h){return 12}
+ Native.inject(4,13,0);if !wait_media(mut s,w,h)||s.opening{return 13}
+ Native.set_string(c"pause",c"yes");Native.seek(1.0);settle_at(mut s,80,w,h)
+ let g=transport_geo(w,h);click_at(mut s,g.forward,g.baseline,w,h);settle_at(mut s,75,w,h)
+ if Native.get(c"time-pos")<10.5||Native.get(c"time-pos")>11.5{return 14}
+ click_at(mut s,g.back,g.baseline,w,h);settle_at(mut s,75,w,h)
+ if Native.get(c"time-pos")<0.5||Native.get(c"time-pos")>1.5{return 15}
+ Native.inject(4,1073741903,0);settle_at(mut s,75,w,h)
+ if Native.get(c"time-pos")<5.5||Native.get(c"time-pos")>6.5{return 16}
+ Native.inject(4,1073741904,0);settle_at(mut s,75,w,h)
+ if Native.get(c"time-pos")<0.5||Native.get(c"time-pos")>1.5{return 17}
+ paint(s,w,h);if !save_shot(std.path.join(out,"min-playback.bmp")){return 18}
+ click_at(mut s,g.options,g.baseline,w,h);if !s.panel{return 19};paint(s,w,h);if !save_shot(std.path.join(out,"min-settings.bmp")){return 20}
+ let l=inspector_x(w);let t=inspector_y(h);click_at(mut s,l+250,t+66,w,h);if !s.diagnostics{return 21};paint(s,w,h);if !save_shot(std.path.join(out,"min-media-info.bmp")){return 22}
+ click_at(mut s,l+146,t+266,w,h);if !s.detail_sheet{return 23};paint(s,w,h);if !save_shot(std.path.join(out,"min-diagnostics.bmp")){return 24}
+ Native.inject(4,27,0);settle_at(mut s,5,w,h);Native.inject(4,27,0);settle_at(mut s,5,w,h);if s.panel{return 25}
+ click_at(mut s,g.queue,g.baseline,w,h);if !s.queue_open{return 26};paint(s,w,h);if !save_shot(std.path.join(out,"min-queue.bmp")){return 27}
+ Native.inject(4,27,0);settle_at(mut s,5,w,h);click_at(mut s,w-196,24,w,h);if !s.language_open{return 28};paint(s,w,h);if !save_shot(std.path.join(out,"min-language.bmp")){return 29}
+ Native.inject(4,27,0);settle_at(mut s,5,w,h);if s.language_open{return 30}
+ click_at(mut s,g.full,g.baseline,w,h);if Native.is_full()==0{return 31};Native.size(mut w,mut h)
+ paint(s,w,h);if !save_shot(std.path.join(out,"dummy-fullscreen.bmp")){return 32}
+ Native.inject(4,27,0);settle_at(mut s,5,w,h);if Native.is_full()!=0{return 33}
+ Native.resize(1920,1080);Native.size(mut w,mut h);if w!=1920||h!=1080{return 34}
+ paint(s,w,h);if !save_shot(std.path.join(out,"large-playback.bmp")){return 35}
+ if !add_file(mut s,audio,false)||!wait_media(mut s,w,h)||!audio_media(){return 36}
+ Native.seek(0.5);Native.set_string(c"pause",c"no");settle_at(mut s,20,w,h)
+ if Native.flag(c"pause")!=0{return 37}
+ // Reproduce a previously hidden-state flag while audio UI remains visibly painted.
+ s.controls_visible=false
+ let ag=transport_geo(w,h);click_at(mut s,ag.play,ag.baseline,w,h);settle_at(mut s,10,w,h)
+ if Native.flag(c"pause")==0{return 38}
+ paint(s,w,h);if !save_shot(std.path.join(out,"large-audio.bmp")){return 39}
+ Native.resize(760,560);Native.size(mut w,mut h);paint(s,w,h);if !save_shot(std.path.join(out,"min-audio.bmp")){return 40}
+ Native.set(c"volume",50.0);settle_at(mut s,12,w,h);Native.inject(4,1073741906,0);settle_at(mut s,12,w,h)
+ if Native.get(c"volume")<54.9||Native.get(c"volume")>55.1{return 41}
+ Native.inject(4,1073741905,0);settle_at(mut s,12,w,h);if Native.get(c"volume")<49.9||Native.get(c"volume")>50.1{return 42}
+ let muted=Native.flag(c"mute");Native.inject(4,109,0);settle_at(mut s,12,w,h);if Native.flag(c"mute")==muted{return 43}
+ Native.inject(4,109,0);settle_at(mut s,12,w,h);if Native.flag(c"mute")!=muted{return 44}
+ provide {std.mem.Arena}{let c=std.ffi.CStr.from_str(video) catch {Malformed{..}=>return 45};if Native.inject_drop(c)<=0{return 45}}
+ settle_at(mut s,8,w,h);if s.queue.len()!=2||s.queue_index!=0{return 46}
+ Native.seek(Native.get(c"duration")-0.25);Native.set_string(c"pause",c"no")
+ for i in 0..400{pump(mut s,w,h);if s.queue_index==1&&Native.loaded()!=0&&!s.pending_restore{break};Native.delay(10)}
+ if s.queue_index!=1||Native.loaded()==0||Native.get(c"width")<=0.0{return 47}
+ Native.set_string(c"pause",c"yes");settle_at(mut s,15,w,h);paint(s,w,h);if !save_shot(std.path.join(out,"min-eof-next.bmp")){return 48}
+ Native.inject(4,1073741899,0);if !wait_media(mut s,w,h)||s.queue_index!=0||!audio_media(){return 49}
+ Native.inject(4,1073741902,0);if !wait_media(mut s,w,h)||s.queue_index!=1||Native.get(c"width")<=0.0{return 50}
+ let qg=transport_geo(w,h);click_at(mut s,qg.queue,qg.baseline,w,h);if !s.queue_open{return 51}
+ let ql=inspector_x(w);let qt=inspector_y(h);click_at(mut s,ql+150,qt+356,w,h);if s.queue.len()!=1||s.queue_index!=0{return 52}
+ paint(s,w,h);if !save_shot(std.path.join(out,"min-queue-cleared.bmp")){return 53}
+ Native.inject(4,27,0);settle_at(mut s,5,w,h)
+ let scales:Vec<i32>=[125,150,200];for pct in scales {
+  Native.test_dpi_pct(pct);Native.size(mut w,mut h);if w!=960||h!=640{return 54}
+  let dg=transport_geo(w,h);if !s.panel{click_at(mut s,dg.options,dg.baseline,w,h)};if !s.panel{return 55}
+  let dl=inspector_x(w);let dt=inspector_y(h);click_at(mut s,dl+50,dt+66,w,h)
+  paint(s,w,h);if !save_shot(std.path.join(out,"dpi-${pct}-settings.bmp")){return 56}
+  click_at(mut s,dl+250,dt+66,w,h);click_at(mut s,dl+146,dt+266,w,h);if !s.detail_sheet{return 57}
+  paint(s,w,h);if !save_shot(std.path.join(out,"dpi-${pct}-diagnostics.bmp")){return 58}
+ }
+ 0
+}

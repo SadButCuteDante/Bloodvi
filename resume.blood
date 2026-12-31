@@ -1,0 +1,125 @@
+namespace bloodvi
+@derive(std.Json)
+pub struct ResumeEntry {
+ path: str
+ size: u64
+ modified: i64
+ position_ms: u64
+ duration_ms: u64
+ preset: u64
+ audio: str
+ subtitle: str
+ speed_quarters: u64
+}
+@derive(std.Json)
+pub struct ResumeData {
+ version: u64 = 1
+ enabled: bool = false
+ entries: Vec<ResumeEntry> = []
+}
+fn valid_track(s: str)->bool {
+ if s=="no" || s=="auto" {return true}
+ let id=std.num.parse_u64(s) ?? 0
+ id>0 && id<=100000
+}
+fn valid_entry(e:ResumeEntry)->bool {
+ e.path.len()>0 && e.path.len()<=32768 && e.position_ms<=e.duration_ms && e.duration_ms>0 && e.duration_ms<=3600000000 && e.preset<4 && e.speed_quarters>=1 && e.speed_quarters<=16 && valid_track(e.audio) && valid_track(e.subtitle)
+}
+fn resume_lookup(data: ResumeData,path:str,size:u64,modified:i64,duration_ms:u64)->Option<ResumeEntry> {
+ if !data.enabled {return .None}
+ for e in data.entries {if e.path==path && e.size==size && e.modified==modified && e.duration_ms==duration_ms && valid_entry(e) {return .Some(e.clone())}}
+ .None
+}
+fn resume_update(mut data:ResumeData,move entry:ResumeEntry) {
+ if !data.enabled || !valid_entry(entry) {return}
+ let next=Vec.new<ResumeEntry>()
+ for old in data.entries {if old.path!=entry.path && next.len()<63 {next.push(old.clone())}}
+ // newest first, bounded; more than 63 previous entries evicted in order.
+ let ordered=Vec.new<ResumeEntry>()
+ ordered.push(move entry)
+ for e in next {ordered.push(e.clone())}
+ data.entries=move ordered
+}
+fn resume_root()->str needs {std.sys.Env,Native} {
+ if Native.history_backend()!=0 {
+  let local=std.sys.Env.var("LOCALAPPDATA") ?? ""
+  if !local.is_empty() && std.path.is_abs_in(std.path.host_flavor(),local) {return std.path.join(local,"bloodvi")}
+  return ""
+ }
+ let base=std.sys.Env.var("XDG_STATE_HOME") ?? ""
+ if !base.is_empty() && std.path.is_abs_in(std.path.host_flavor(),base) {return std.path.join(base,"bloodvi")}
+ let local=std.sys.Env.var("LOCALAPPDATA") ?? ""
+ if !local.is_empty() && std.path.is_abs_in(std.path.host_flavor(),local) {return std.path.join(local,"bloodvi")}
+ let home=std.sys.Env.var("HOME") ?? ""
+ if home.is_empty() || !std.path.is_abs_in(std.path.host_flavor(),home) {return ""}
+ std.path.join(home,".local/state/bloodvi")
+}
+fn private_root(root:str,enforce:bool)->bool needs {Native,std.mem.Arena} {
+ provide {std.mem.Arena} {let c=std.ffi.CStr.from_str(root) catch {Malformed{..}=>return false};Native.private_dir(c,if enforce{1}else{0})==0}
+}
+fn load_resume(root:str)->ResumeData needs {std.sys.Fs,Native,std.mem.Arena} {
+ if root.is_empty() {return ResumeData{}}
+ let p=std.path.join(root,"resume.json")
+ let text=if Native.history_backend()!=0 {
+  let c=std.ffi.CStr.from_str(root) catch {Malformed {..}=>return ResumeData{}}
+  let cap=262145u64
+  let bytes=Vec.filled<u8>(cap,0)
+  let n=Native.history_read(c,mut bytes.items.slice_mut(0,cap))
+  if n<0{return ResumeData{}}
+  std.text.from_utf8_slice(bytes.view_of()[0..n.to_u64()]) ?? ""
+ }else{
+  if !private_root(root,false){return ResumeData{}}
+  let bytes=std.sys.Fs.read_regular_bounded_nofollow(p,262144) catch {std.sys.IoError {..}=>return ResumeData{}}
+  bytes.to_str() catch {Malformed {..}=>return ResumeData{}}
+ }
+ 
+ let data=std.json.decode<ResumeData>(text) catch {std.json.Bad {..}=>return ResumeData{}}
+ if data.version!=1 || data.entries.len()>64 {return ResumeData{}}
+ if !data.enabled {return ResumeData{}}
+ data
+}
+fn save_resume(root:str,data:ResumeData)->bool needs {std.sys.Fs,Native,std.mem.Arena} {
+ if root.is_empty() {return false}
+ let encoded=std.json.encode(data)
+ if encoded.len()>262144 {return false}
+ if Native.history_backend()!=0 {
+  let c=std.ffi.CStr.from_str(root) catch {Malformed{..}=>return false}
+  let v=std.ffi.CStr.from_str(encoded) catch {Malformed{..}=>return false}
+  return Native.history_write(c,v)==0
+ }
+ let path=std.path.join(root,"resume.json")
+ std.sys.Fs.make_dir_all(root) catch {std.sys.IoError {..}=>return false}
+ if !private_root(root,true){return false}
+ std.sys.Fs.write_atomic(path,std.bytes.of_str(encoded).view_of()) catch {std.sys.IoError {..}=>return false}
+ true
+}
+test "resume opt in and file identity" {
+ let d=ResumeData{}
+ let e=ResumeEntry{path:"/video.mkv",size:20,modified:123,position_ms:8000,duration_ms:12000,preset:1,audio:"1",subtitle:"no",speed_quarters:5}
+ resume_update(mut d,e.clone())
+ assert d.entries.len()==0
+ d.enabled=true
+ resume_update(mut d,e.clone())
+ assert resume_lookup(d,"/video.mkv",20,123,12000).is_some()
+ assert resume_lookup(d,"/video.mkv",21,123,12000).is_none()
+ assert resume_lookup(d,"/video.mkv",20,124,12000).is_none()
+ assert resume_lookup(d,"/video.mkv",20,123,12001).is_none()
+}
+test "resume validation and replacement" {
+ let d=ResumeData{enabled:true}
+ let e=ResumeEntry{path:"/video.mkv",size:20,modified:1,position_ms:1000,duration_ms:3000,preset:2,audio:"1",subtitle:"no",speed_quarters:4}
+ resume_update(mut d,e.clone())
+ resume_update(mut d,ResumeEntry{position_ms:2000,..e.clone()})
+ assert d.entries.len()==1
+ assert d.entries[0].position_ms==2000
+ resume_update(mut d,ResumeEntry{speed_quarters:500,..e.clone()})
+ assert d.entries[0].position_ms==2000
+}
+test "resume JSON round trip and clear" {
+ let d=ResumeData{enabled:true}
+ let e=ResumeEntry{path:"/видео.mkv",size:42,modified:17,position_ms:1500,duration_ms:5000,preset:3,audio:"1",subtitle:"2",speed_quarters:6}
+ resume_update(mut d,e.clone())
+ let text=std.json.encode(d)
+ let result=std.json.decode<ResumeData>(text)?
+ assert result.enabled && result.entries[0].path==e.path && result.entries[0].preset==3
+}

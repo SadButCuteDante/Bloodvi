@@ -1,0 +1,9 @@
+Bloodvi 0.10.0 is distributed under GPL-3.0-only for the original application code. Third-party libraries retain their respective licenses.
+Complete original application source and build instructions: https://github.com/SadButCuteDante/Bloodvi/releases/download/v0.10.0/Bloodvi-0.10.0-source.zip
+Media corresponding source: https://github.com/SadButCuteDante/Bloodvi/releases/download/v0.10.0/Bloodvi-0.10.0-media-corresponding-source.zip
+SHA256 09b9dbb12b5b2d120c96c10ed7f27064f680704f6b828ebd3798cefaae2688d8
+Toolchain/runtime corresponding source: https://github.com/SadButCuteDante/Bloodvi/releases/download/v0.10.0/Bloodvi-0.10.0-toolchain-corresponding-source.zip
+SHA256 4ed10e2af529c28f932360105a76b23874e3a3d31ea62c075ad929f552c8044c
+Installer source: https://github.com/SadButCuteDante/Bloodvi/releases/download/v0.10.0/Bloodvi-0.10.0-installer-source.zip
+All release checksums: https://github.com/SadButCuteDante/Bloodvi/releases/download/v0.10.0/SHA256SUMS.txt
+The LGPL libraries are separable DLLs; close the player before replacing them with ABI-compatible modified builds. The application does not restrict your LGPL rights, including modification and reverse engineering required to debug modifications. See legal/ and corresponding sources.
